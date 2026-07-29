@@ -1,0 +1,2716 @@
+<!doctype html>
+<html lang="en" style="background: transparent !important; color-scheme: normal !important;">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OX Library — RedM Interface</title>
+    <style>
+        html, body, #app {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        #app:empty {
+            display: none !important;
+        }
+    </style>
+    <style id="node7-redm-runtime">
+@font-face {
+    font-family: "N7Body";
+    src: url("./fonts/Roboto-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "N7Body";
+    src: url("./fonts/Roboto-SemiBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "N7Body";
+    src: url("./fonts/Roboto-ExtraBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --n7-ink: #120d09;
+    --n7-ink-2: #1d130d;
+    --n7-leather: #2c1b12;
+    --n7-leather-2: #452a18;
+    --n7-paper: #ead7ad;
+    --n7-paper-2: #cdb784;
+    --n7-muted: #9e8965;
+    --n7-brass: #c69a49;
+    --n7-brass-hi: #f0d58f;
+    --n7-brass-low: #715020;
+    --n7-red: #84231f;
+    --n7-red-dark: #4a1210;
+    --n7-green: #36593e;
+    --n7-blue: #3b5665;
+    --n7-line: rgba(210, 171, 91, .48);
+    --n7-line-soft: rgba(230, 209, 165, .14);
+    --n7-shadow: 0 18px 55px rgba(0, 0, 0, .58), 0 3px 10px rgba(0, 0, 0, .4);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    color-scheme: normal !important;
+    color: var(--n7-paper);
+    background: transparent !important;
+    background-color: transparent !important;
+    font-family: "N7Body", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+body::before,
+body::after {
+    display: none !important;
+    content: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+#app {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent !important;
+}
+
+#app:empty,
+#app.ui-suppressed {
+    display: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.n7-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent !important;
+}
+
+.n7-interactive,
+.n7-interactive * {
+    pointer-events: auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Shared frontier frame                                                      */
+/* -------------------------------------------------------------------------- */
+
+.n7-window {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(207, 161, 76, .66);
+    border-radius: 4px 13px 4px 13px;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cGF0aCBkPSJNMCAxNmg2NE0wIDMyaDY0TTAgNDhoNjQiIHN0cm9rZT0iI2IzOTE1NyIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTE2IDB2NjRNNDggMHY2NCIgc3Ryb2tlPSIjOGQyYTIzIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==") repeat,
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        radial-gradient(circle at 14% 10%, rgba(154, 51, 35, .16), transparent 34%),
+        linear-gradient(145deg, rgba(69, 42, 24, .985), rgba(25, 17, 12, .992) 52%, rgba(14, 10, 8, .995));
+    box-shadow: var(--n7-shadow), inset 0 0 0 2px rgba(10, 7, 5, .86), inset 0 0 0 4px rgba(201, 153, 67, .12);
+}
+
+.n7-window::before,
+.n7-window::after {
+    position: absolute;
+    z-index: 0;
+    width: 58px;
+    height: 58px;
+    content: "";
+    pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCA5MCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YyZDk5MSIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYWE3ODMxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWQzOTE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTYgNzhWMjZDNiAxNSAxNSA2IDI2IDZoNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJkMWMxMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxwYXRoIGQ9Ik04IDc4VjI4QzggMTcgMTcgOCAyOCA4aDUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik0yMCA2MFYzNWMwLTggNy0xNSAxNS0xNWgyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjg4YTQxIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjE5IiByPSI1IiBmaWxsPSIjODExZjFjIiBzdHJva2U9IiNlMmJmNmIiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K") center / contain no-repeat;
+    opacity: .82;
+}
+
+.n7-window::before {
+    top: -2px;
+    left: -2px;
+}
+
+.n7-window::after {
+    right: -2px;
+    bottom: -2px;
+    transform: rotate(180deg);
+}
+
+.n7-window > * {
+    position: relative;
+    z-index: 1;
+}
+
+.n7-title {
+    margin: 0;
+    color: #f1dfb5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: .095em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 #000, 0 0 12px rgba(0, 0, 0, .42);
+}
+
+.n7-subtitle,
+.n7-description,
+.n7-richtext {
+    color: #d5c39d;
+    font-size: 13px;
+    line-height: 1.52;
+}
+
+.n7-richtext strong {
+    color: #f3dda8;
+}
+
+.n7-richtext code {
+    padding: 2px 5px;
+    border: 1px solid rgba(205, 159, 73, .35);
+    border-radius: 3px;
+    color: #f0d38c;
+    background: rgba(0, 0, 0, .3);
+    font-family: monospace;
+}
+
+.n7-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+    color: var(--n7-brass);
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+
+.n7-kicker::before {
+    width: 17px;
+    height: 17px;
+    content: "";
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGRlYTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjYjk4NTJmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZkNDUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI0IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iLjU1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjY3IiBmaWxsPSIjMWIxMjBkIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlNWIyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIzIDYiLz4KICAgIDxwYXRoIGQ9Ik0zMiA4OGMxMC0zMyAyNS00OSA0OC00OXMzOCAxNiA0OCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQyIDkxdjE5bTc2LTE5djE5TTUzIDcybC0xMy0xMG02NyAxMCAxMy0xMCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgwIDIwbDYgMTMgMTQgMi0xMCAxMCAzIDE0LTEzLTctMTMgNyAzLTE0LTEwLTEwIDE0LTJ6IiBmaWxsPSIjOGMyMzFmIiBzdHJva2U9IiNlOGM2NmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iODAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNlYWQ2YTUiPk43PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px #000);
+}
+
+.n7-rule {
+    height: 18px;
+    margin: 7px 0 11px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyI+PHN0b3Agc3RvcC1jb2xvcj0iIzZmNGMyMCIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNiODg5M2YiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZTRjMjc2Ii8+PHN0b3Agb2Zmc2V0PSIuODIiIHN0b3AtY29sb3I9IiNiODg5M2YiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2ZjRjMjAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxwYXRoIGQ9Ik0wIDIwaDM5MGwyMC0xMiAyMCAxMmg0MGwyMC0xMiAyMCAxMmgzOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQ1MCA2bDEyIDE0LTEyIDE0LTEyLTE0eiIgZmlsbD0iIzhkMjQxZiIgc3Ryb2tlPSIjZTNjMTc0IiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==") center / 100% 100% no-repeat;
+    opacity: .88;
+}
+
+.n7-btn {
+    min-height: 39px;
+    padding: 9px 16px;
+    border: 1px solid rgba(204, 158, 74, .56);
+    border-radius: 3px 8px 3px 8px;
+    color: #e9d7ae;
+    background:
+        linear-gradient(180deg, rgba(96, 60, 32, .96), rgba(42, 26, 17, .98)),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=");
+    box-shadow: inset 0 1px rgba(255, 255, 255, .08), inset 0 -2px rgba(0, 0, 0, .42), 0 4px 9px rgba(0, 0, 0, .3);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+    transition: transform 110ms ease, border-color 110ms ease, filter 110ms ease;
+}
+
+.n7-btn:hover,
+.n7-btn:focus-visible {
+    outline: none;
+    border-color: var(--n7-brass-hi);
+    filter: brightness(1.12);
+}
+
+.n7-btn:active {
+    transform: translateY(1px);
+}
+
+.n7-btn.primary {
+    border-color: #f0d690;
+    color: #201308;
+    background: linear-gradient(180deg, #efd894, #b98736 67%, #7c511d);
+    text-shadow: 0 1px rgba(255, 255, 255, .3);
+}
+
+.n7-btn.danger {
+    border-color: #c56e5f;
+    background: linear-gradient(180deg, #9d362e, #5d1714 70%, #350b0a);
+}
+
+.n7-btn:disabled {
+    cursor: default;
+    opacity: .42;
+    filter: grayscale(.45);
+}
+
+.n7-icon-btn {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(203, 159, 76, .48);
+    border-radius: 50%;
+    color: #eed59a;
+    background: radial-gradient(circle at 35% 25%, #5e4023, #1c120c 70%);
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .45), 0 3px 8px rgba(0, 0, 0, .35);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.n7-icon-btn:hover,
+.n7-icon-btn:focus-visible {
+    outline: none;
+    border-color: #f0d68f;
+    filter: brightness(1.18);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Notifications                                                              */
+/* -------------------------------------------------------------------------- */
+
+.n7-notify-stack {
+    position: absolute;
+    z-index: 90;
+    display: flex;
+    width: min(390px, calc(100vw - 28px));
+    gap: 10px;
+    pointer-events: none;
+}
+
+.n7-notify-stack.top-right,
+.n7-notify-stack.center-right,
+.n7-notify-stack.bottom-right {
+    right: 22px;
+    align-items: flex-end;
+}
+
+.n7-notify-stack.top-left,
+.n7-notify-stack.center-left,
+.n7-notify-stack.bottom-left {
+    left: 22px;
+    align-items: flex-start;
+}
+
+.n7-notify-stack.top,
+.n7-notify-stack.bottom {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.n7-notify-stack.top,
+.n7-notify-stack.top-left,
+.n7-notify-stack.top-right {
+    top: 28px;
+    flex-direction: column;
+}
+
+.n7-notify-stack.bottom,
+.n7-notify-stack.bottom-left,
+.n7-notify-stack.bottom-right {
+    bottom: 28px;
+    flex-direction: column-reverse;
+}
+
+.n7-notify-stack.center-right,
+.n7-notify-stack.center-left {
+    top: 50%;
+    flex-direction: column;
+    transform: translateY(-50%);
+}
+
+.n7-notification {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 76px;
+    grid-template-columns: 62px 1fr;
+    gap: 10px;
+    overflow: hidden;
+    padding: 11px 15px 14px 8px;
+    border: 1px solid rgba(202, 158, 76, .68);
+    border-left: 4px solid var(--n7-brass);
+    border-radius: 3px 11px 3px 11px;
+    color: #ead9b2;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cGF0aCBkPSJNMCAxNmg2NE0wIDMyaDY0TTAgNDhoNjQiIHN0cm9rZT0iI2IzOTE1NyIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTE2IDB2NjRNNDggMHY2NCIgc3Ryb2tlPSIjOGQyYTIzIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==") repeat,
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        linear-gradient(135deg, rgba(55, 34, 21, .98), rgba(19, 13, 10, .985));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .46), inset 0 0 0 2px rgba(0, 0, 0, .55);
+    animation: n7-notify-in 190ms ease-out both;
+}
+
+.n7-notification::after {
+    position: absolute;
+    right: -17px;
+    bottom: -22px;
+    width: 82px;
+    height: 82px;
+    content: "";
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGRlYTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjYjk4NTJmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZkNDUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI0IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iLjU1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjY3IiBmaWxsPSIjMWIxMjBkIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlNWIyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIzIDYiLz4KICAgIDxwYXRoIGQ9Ik0zMiA4OGMxMC0zMyAyNS00OSA0OC00OXMzOCAxNiA0OCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQyIDkxdjE5bTc2LTE5djE5TTUzIDcybC0xMy0xMG02NyAxMCAxMy0xMCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgwIDIwbDYgMTMgMTQgMi0xMCAxMCAzIDE0LTEzLTctMTMgNyAzLTE0LTEwLTEwIDE0LTJ6IiBmaWxsPSIjOGMyMzFmIiBzdHJva2U9IiNlOGM2NmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iODAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNlYWQ2YTUiPk43PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==") center / contain no-repeat;
+    opacity: .08;
+    transform: rotate(-11deg);
+}
+
+.n7-notification.success { border-left-color: #65936c; }
+.n7-notification.error { border-left-color: #b64b42; }
+.n7-notification.warning { border-left-color: #c9943d; }
+.n7-notification.info { border-left-color: #658899; }
+
+.n7-notify-icon {
+    position: relative;
+    display: grid;
+    width: 57px;
+    height: 57px;
+    place-items: center;
+    color: #f0d7a3;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InIiIGN4PSIzNSUiIGN5PSIzMCUiPjxzdG9wIHN0b3AtY29sb3I9IiNiNjRhM2MiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iIzdmMjExZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ5MTAwZiIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iMyIgZmxvb2Qtb3BhY2l0eT0iLjUiLz48L2ZpbHRlcj48L2RlZnM+CiAgPHBhdGggZmlsdGVyPSJ1cmwoI3MpIiBkPSJNNjAgNmwxMSA4IDE0LTIgNyAxMiAxNCA0LTEgMTQgOSAxMS04IDEyIDQgMTQtMTIgOC0zIDE0LTE0IDEtMTAgMTAtMTItNy0xNCA1LTgtMTItMTQtMy0xLTE0LTEwLTEwIDctMTMtNS0xNCAxMi04IDMtMTQgMTQtMnoiIGZpbGw9InVybCgjcikiIHN0cm9rZT0iI2Q1N2Q2NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNTUiLz4KICA8dGV4dCB4PSI2MCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZTZiMTllIj5ONzwvdGV4dD4KPC9zdmc+Cg==") center / contain no-repeat;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45));
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.n7-notification.success .n7-notify-icon {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjciIGZpbGw9IiMyNzQ2MmYiIHN0cm9rZT0iI2QwYjM2YiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTE4IDMzbDkgOSAxOS0yMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBkZmI1IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=");
+    color: transparent;
+}
+
+.n7-notification.error .n7-notify-icon {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjciIGZpbGw9IiM2NjFkMWIiIHN0cm9rZT0iI2QwYjM2YiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTIxIDIxbDIyIDIyTTQzIDIxTDIxIDQzIiBzdHJva2U9IiNmMGRmYjUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==");
+    color: transparent;
+}
+
+.n7-notification.warning .n7-notify-icon {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTMyIDVsMjggNTFINHoiIGZpbGw9IiM4YTVhMWYiIHN0cm9rZT0iI2U0YzQ3NyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTMyIDIwdjIwIiBzdHJva2U9IiNmN2U3YmMiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSI0OCIgcj0iMy41IiBmaWxsPSIjZjdlN2JjIi8+PC9zdmc+Cg==");
+    color: transparent;
+}
+
+.n7-notification.info .n7-notify-icon {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjciIGZpbGw9IiMzMTQ2NTQiIHN0cm9rZT0iI2QwYjM2YiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxOSIgcj0iNCIgZmlsbD0iI2YwZGZiNSIvPjxwYXRoIGQ9Ik0zMiAyOXYxNyIgc3Ryb2tlPSIjZjBkZmI1IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=");
+    color: transparent;
+}
+
+.n7-notify-copy {
+    align-self: center;
+    min-width: 0;
+}
+
+.n7-notify-title {
+    overflow: hidden;
+    color: #f1deb1;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .055em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.n7-notify-description {
+    margin-top: 4px;
+    color: #cdbb95;
+    font-size: 12px;
+    line-height: 1.42;
+}
+
+.n7-notify-description strong {
+    color: #f0d99f;
+}
+
+.n7-notify-timer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6e451b, #efcf7e, #7a231e);
+    transform-origin: left center;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Text UI                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.n7-textui {
+    position: absolute;
+    z-index: 80;
+    display: flex;
+    max-width: min(520px, calc(100vw - 30px));
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    border: 1px solid rgba(207, 162, 76, .7);
+    border-radius: 4px 12px 4px 12px;
+    color: #ead8ad;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        linear-gradient(100deg, rgba(66, 40, 23, .98), rgba(18, 12, 9, .96));
+    box-shadow: 0 9px 24px rgba(0, 0, 0, .48), inset 0 0 0 2px rgba(0, 0, 0, .48);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    animation: n7-pop 150ms ease-out both;
+}
+
+.n7-textui.right-center { top: 50%; right: 24px; transform: translateY(-50%); }
+.n7-textui.left-center { top: 50%; left: 24px; transform: translateY(-50%); }
+.n7-textui.top-center { top: 24px; left: 50%; transform: translateX(-50%); }
+.n7-textui.bottom-center { bottom: 24px; left: 50%; transform: translateX(-50%); }
+
+.n7-keycap {
+    display: grid;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 8px;
+    place-items: center;
+    border: 1px solid #ecd28d;
+    border-radius: 50%;
+    color: #1d1209;
+    background: radial-gradient(circle at 35% 25%, #f2d991, #a7742d 72%, #654019);
+    box-shadow: inset 0 0 0 3px rgba(73, 43, 15, .58), 0 2px 5px rgba(0, 0, 0, .45);
+    font-family: "N7Body", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Progress                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.n7-progress-wrap {
+    position: absolute;
+    z-index: 75;
+    right: 0;
+    bottom: 3.2vh;
+    left: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.n7-progress-panel {
+    width: min(590px, calc(100vw - 40px));
+    padding: 15px 18px 13px;
+}
+
+.n7-progress-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.n7-progress-label {
+    color: #f1deb2;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.n7-progress-percent {
+    color: #e5c473;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 900;
+    text-shadow: 0 2px #000;
+}
+
+.n7-track {
+    position: relative;
+    height: 28px;
+    margin-top: 10px;
+    overflow: visible;
+    border: 1px solid #8b632d;
+    border-radius: 3px 9px 3px 9px;
+    background:
+        repeating-linear-gradient(90deg, rgba(238, 210, 142, .08) 0 5px, transparent 5px 19px),
+        linear-gradient(180deg, #130d09, #26170f);
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, .72), 0 1px rgba(255, 255, 255, .06);
+}
+
+.n7-track::after {
+    position: absolute;
+    inset: 4px;
+    content: "";
+    border: 1px dashed rgba(230, 199, 125, .19);
+    border-radius: 2px 6px 2px 6px;
+}
+
+.n7-track-fill {
+    position: absolute;
+    z-index: 1;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: var(--value, 0%);
+    max-width: calc(100% - 8px);
+    min-width: 0;
+    border-radius: 2px 6px 2px 6px;
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, .13) 0 7px, transparent 7px 14px),
+        linear-gradient(90deg, #77451e, #d6aa53 68%, #efd28a);
+    box-shadow: 0 0 9px rgba(207, 158, 71, .28), inset 0 1px rgba(255, 255, 255, .28);
+}
+
+.n7-horse {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: clamp(19px, var(--value, 0%), calc(100% - 22px));
+    width: 58px;
+    height: 34px;
+    transform: translate(-50%, -62%);
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .65));
+    transition: left 40ms linear;
+}
+
+.n7-horse img,
+.n7-horse svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.n7-horse img {
+    animation: n7-gallop 330ms ease-in-out infinite alternate;
+}
+
+.n7-progress-hint {
+    margin-top: 8px;
+    color: #98815f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.n7-circle-wrap {
+    position: absolute;
+    z-index: 75;
+    display: grid;
+    width: 138px;
+    justify-items: center;
+    pointer-events: none;
+}
+
+.n7-circle-wrap.left-side {
+    left: 2.1vw;
+    bottom: 7.5vh;
+}
+
+.n7-circle-frame {
+    position: relative;
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 48% 43%, rgba(55, 34, 21, .97) 0 44%, rgba(18, 12, 9, .99) 72%),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, .5),
+        inset 0 0 0 1px rgba(239, 207, 128, .22),
+        inset 0 0 0 5px rgba(0, 0, 0, .38);
+}
+
+.n7-circle-frame::before,
+.n7-circle-frame::after {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    content: "";
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.n7-circle-frame::before {
+    width: 96px;
+    height: 96px;
+    border: 1px dashed rgba(230, 193, 111, .2);
+}
+
+.n7-circle-frame::after {
+    width: 8px;
+    height: 8px;
+    border: 1px solid rgba(241, 210, 132, .7);
+    background: #5e351b;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .38);
+}
+
+.n7-circle-svg {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
+    transform: rotate(-90deg);
+}
+
+.n7-circle-outer,
+.n7-circle-bg,
+.n7-circle-fg {
+    fill: none;
+}
+
+.n7-circle-outer {
+    stroke: rgba(164, 111, 45, .42);
+    stroke-width: 2;
+    stroke-dasharray: 2 5;
+}
+
+.n7-circle-bg,
+.n7-circle-fg {
+    stroke-width: 8;
+}
+
+.n7-circle-bg {
+    stroke: rgba(78, 52, 28, .92);
+}
+
+.n7-circle-fg {
+    stroke: #ddb760;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 35ms linear;
+}
+
+.n7-circle-copy {
+    position: absolute;
+    z-index: 3;
+    inset: 24px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.n7-circle-percent {
+    color: #f0d792;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 2px 0 #000;
+}
+
+.n7-circle-label {
+    max-width: 72px;
+    margin-top: 7px;
+    overflow: hidden;
+    color: #c9b88f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.n7-circle-hint {
+    margin-top: 7px;
+    padding: 4px 8px;
+    border: 1px solid rgba(194, 146, 62, .28);
+    border-radius: 3px 8px 3px 8px;
+    color: #a9936c;
+    background: rgba(16, 10, 7, .74);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Modal / alert / input                                                      */
+/* -------------------------------------------------------------------------- */
+
+.n7-modal-layer {
+    display: grid;
+    padding: 5vh 4vw;
+    place-items: center;
+}
+
+.n7-modal {
+    width: min(530px, calc(100vw - 42px));
+    max-height: 86vh;
+    padding: 23px 25px 21px;
+    overflow: auto;
+    scrollbar-color: #a77934 rgba(0, 0, 0, .24);
+    scrollbar-width: thin;
+    animation: n7-rise 170ms ease-out both;
+}
+
+.n7-modal.sm { width: min(430px, calc(100vw - 42px)); }
+.n7-modal.lg { width: min(690px, calc(100vw - 42px)); }
+.n7-modal.xl { width: min(840px, calc(100vw - 42px)); }
+
+.n7-modal::-webkit-scrollbar,
+.n7-option-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.n7-modal::-webkit-scrollbar-thumb,
+.n7-option-list::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    background: #9c6f30;
+}
+
+.n7-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding-left: 42px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InIiIGN4PSIzNSUiIGN5PSIzMCUiPjxzdG9wIHN0b3AtY29sb3I9IiNiNjRhM2MiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iIzdmMjExZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ5MTAwZiIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iMyIgZmxvb2Qtb3BhY2l0eT0iLjUiLz48L2ZpbHRlcj48L2RlZnM+CiAgPHBhdGggZmlsdGVyPSJ1cmwoI3MpIiBkPSJNNjAgNmwxMSA4IDE0LTIgNyAxMiAxNCA0LTEgMTQgOSAxMS04IDEyIDQgMTQtMTIgOC0zIDE0LTE0IDEtMTAgMTAtMTItNy0xNCA1LTgtMTItMTQtMy0xLTE0LTEwLTEwIDctMTMtNS0xNCAxMi04IDMtMTQgMTQtMnoiIGZpbGw9InVybCgjcikiIHN0cm9rZT0iI2Q1N2Q2NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNTUiLz4KICA8dGV4dCB4PSI2MCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZTZiMTllIj5ONzwvdGV4dD4KPC9zdmc+Cg==") left top / 34px 34px no-repeat;
+}
+
+.n7-modal-body {
+    margin-top: 14px;
+}
+
+.n7-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 19px;
+}
+
+.n7-field {
+    display: grid;
+    gap: 6px;
+}
+
+.n7-field label,
+.n7-field-label {
+    color: #ead7aa;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .045em;
+}
+
+.n7-field small {
+    color: #9f8966;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.n7-input-grid {
+    display: grid;
+    gap: 13px;
+}
+
+.n7-input,
+.n7-select,
+.n7-textarea {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid rgba(204, 158, 74, .42);
+    border-radius: 3px 8px 3px 8px;
+    outline: none;
+    color: #f0ddb1;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cGF0aCBkPSJNMCAxNmg2NE0wIDMyaDY0TTAgNDhoNjQiIHN0cm9rZT0iI2IzOTE1NyIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTE2IDB2NjRNNDggMHY2NCIgc3Ryb2tlPSIjOGQyYTIzIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==") repeat,
+        rgba(10, 7, 5, .78);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, .56), 0 1px rgba(255, 255, 255, .04);
+    caret-color: #edcd7d;
+    user-select: text;
+}
+
+.n7-input::placeholder,
+.n7-textarea::placeholder {
+    color: #75644e;
+}
+
+.n7-input:focus,
+.n7-select:focus,
+.n7-textarea:focus {
+    border-color: #e7c876;
+    box-shadow: 0 0 0 2px rgba(205, 157, 68, .13), inset 0 3px 8px rgba(0, 0, 0, .56);
+}
+
+.n7-input:disabled,
+.n7-select:disabled,
+.n7-textarea:disabled {
+    opacity: .46;
+}
+
+.n7-textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.n7-select option {
+    color: #ead8b0;
+    background: #24170f;
+}
+
+.n7-check-row {
+    display: flex;
+    min-height: 43px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid rgba(203, 157, 73, .31);
+    border-radius: 3px 8px 3px 8px;
+    background: rgba(10, 7, 5, .57);
+}
+
+.n7-check-row input,
+.n7-menu-check {
+    width: 18px;
+    height: 18px;
+    accent-color: #b68335;
+}
+
+.n7-range-row {
+    display: grid;
+    grid-template-columns: 1fr 52px;
+    align-items: center;
+    gap: 10px;
+}
+
+.n7-range-row input[type="range"] {
+    width: 100%;
+    accent-color: #c79a48;
+}
+
+.n7-range-row output {
+    display: grid;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(205, 159, 72, .45);
+    border-radius: 50%;
+    color: #f0d38d;
+    background: #1a100a;
+    font-weight: 800;
+}
+
+.n7-input-error {
+    padding: 9px 11px;
+    border: 1px solid rgba(183, 73, 61, .56);
+    border-radius: 3px 8px 3px 8px;
+    color: #f1b6ac;
+    background: rgba(99, 22, 19, .36);
+    font-size: 12px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Context / menu                                                             */
+/* -------------------------------------------------------------------------- */
+
+.n7-context {
+    position: absolute;
+    z-index: 60;
+    top: 15%;
+    right: 25%;
+    left: auto;
+    width: min(470px, calc(100vw - 34px));
+    max-height: 89vh;
+    pointer-events: auto;
+    animation: n7-context-arrive 190ms cubic-bezier(.18, .82, .24, 1) both;
+}
+
+.n7-context-shell {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    max-height: 89vh;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 15px 15px 11px 22px;
+    border: 1px solid rgba(230, 188, 102, .72);
+    border-radius: 2px 14px 3px 14px;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cGF0aCBkPSJNMCAxNmg2NE0wIDMyaDY0TTAgNDhoNjQiIHN0cm9rZT0iI2IzOTE1NyIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTE2IDB2NjRNNDggMHY2NCIgc3Ryb2tlPSIjOGQyYTIzIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==") repeat,
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        radial-gradient(circle at 8% 0%, rgba(142, 63, 29, .24), transparent 34%),
+        linear-gradient(145deg, rgba(58, 34, 20, .985), rgba(20, 13, 9, .992) 52%, rgba(12, 8, 6, .997));
+    box-shadow:
+        0 18px 58px rgba(0, 0, 0, .6),
+        0 4px 14px rgba(0, 0, 0, .48),
+        inset 0 0 0 2px rgba(7, 5, 4, .88),
+        inset 0 0 0 4px rgba(208, 161, 73, .11);
+}
+
+.n7-context-shell::before,
+.n7-context-shell::after {
+    position: absolute;
+    z-index: 0;
+    width: 70px;
+    height: 70px;
+    content: "";
+    pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCA5MCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YyZDk5MSIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYWE3ODMxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWQzOTE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTYgNzhWMjZDNiAxNSAxNSA2IDI2IDZoNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJkMWMxMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxwYXRoIGQ9Ik04IDc4VjI4QzggMTcgMTcgOCAyOCA4aDUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik0yMCA2MFYzNWMwLTggNy0xNSAxNS0xNWgyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjg4YTQxIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjE5IiByPSI1IiBmaWxsPSIjODExZjFjIiBzdHJva2U9IiNlMmJmNmIiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K") center / contain no-repeat;
+    opacity: .76;
+}
+
+.n7-context-shell::before {
+    top: -4px;
+    left: -4px;
+}
+
+.n7-context-shell::after {
+    right: -4px;
+    bottom: -4px;
+    transform: rotate(180deg);
+}
+
+.n7-context-shell > * {
+    position: relative;
+    z-index: 2;
+}
+
+.n7-context-spine {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 8px;
+    border-right: 1px solid rgba(234, 196, 114, .32);
+    border-left: 1px solid rgba(44, 24, 13, .95);
+    background:
+        repeating-linear-gradient(180deg, rgba(229, 185, 91, .62) 0 4px, rgba(69, 37, 19, .86) 4px 9px);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55);
+    opacity: .86;
+}
+
+.n7-context-head {
+    display: flex;
+    min-height: 61px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 2px 0 2px;
+}
+
+.n7-context-brand {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+}
+
+.n7-context-brand > img {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .62));
+}
+
+.n7-context-brand > div {
+    min-width: 0;
+}
+
+.n7-context-kicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #c79d55;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.n7-context-title {
+    margin: 0;
+    overflow: hidden;
+    color: #f0ddb2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: .055em;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 0 #000, 0 0 10px rgba(0, 0, 0, .45);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.n7-context-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+}
+
+.n7-context-control {
+    display: inline-flex;
+    min-height: 31px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid rgba(207, 162, 80, .48);
+    border-radius: 2px 7px 2px 7px;
+    color: #d9c290;
+    background: linear-gradient(180deg, rgba(73, 44, 25, .92), rgba(25, 16, 11, .96));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .05), 0 2px 5px rgba(0, 0, 0, .28);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.n7-context-control span {
+    color: #edca78;
+    font-size: 18px;
+    line-height: .7;
+}
+
+.n7-context-control.close span {
+    color: #db8e7e;
+}
+
+.n7-context-control:hover,
+.n7-context-control:focus-visible {
+    outline: none;
+    border-color: #e7c77d;
+    color: #f0ddb2;
+    filter: brightness(1.12);
+}
+
+.n7-context-rule {
+    display: flex;
+    height: 18px;
+    align-items: center;
+    margin: 2px 0 2px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyI+PHN0b3Agc3RvcC1jb2xvcj0iIzZmNGMyMCIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNiODg5M2YiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZTRjMjc2Ii8+PHN0b3Agb2Zmc2V0PSIuODIiIHN0b3AtY29sb3I9IiNiODg5M2YiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2ZjRjMjAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxwYXRoIGQ9Ik0wIDIwaDM5MGwyMC0xMiAyMCAxMmg0MGwyMC0xMiAyMCAxMmgzOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQ1MCA2bDEyIDE0LTEyIDE0LTEyLTE0eiIgZmlsbD0iIzhkMjQxZiIgc3Ryb2tlPSIjZTNjMTc0IiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==") center / 100% 100% no-repeat;
+    opacity: .9;
+}
+
+.n7-context-rule span {
+    width: 100%;
+}
+
+.n7-context-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px 8px;
+    color: #8f7958;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.n7-context-summary span:first-child {
+    color: #c69b50;
+}
+
+.n7-context-list {
+    display: grid;
+    max-height: calc(89vh - 145px);
+    gap: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2px 4px 3px 1px;
+    scrollbar-color: #a77a35 rgba(0, 0, 0, .24);
+    scrollbar-width: thin;
+}
+
+.n7-context-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.n7-context-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, .22);
+}
+
+.n7-context-list::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    background: linear-gradient(#d6ad5d, #76501f);
+}
+
+.n7-context-option {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 69px;
+    grid-template-columns: 28px 43px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 9px;
+    overflow: hidden;
+    padding: 9px 9px 9px 5px;
+    border: 1px solid rgba(203, 157, 74, .3);
+    border-radius: 2px 10px 2px 10px;
+    color: #e5d0a3;
+    background:
+        linear-gradient(90deg, rgba(132, 74, 31, .2), transparent 34%),
+        linear-gradient(180deg, rgba(31, 20, 13, .84), rgba(10, 7, 5, .86));
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, .025),
+        inset 0 -1px rgba(0, 0, 0, .55),
+        0 2px 5px rgba(0, 0, 0, .18);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 110ms ease, border-color 110ms ease, background 110ms ease, filter 110ms ease;
+}
+
+.n7-context-option::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    content: "";
+    background: linear-gradient(180deg, transparent, rgba(184, 128, 49, .42), transparent);
+}
+
+.n7-context-option::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, rgba(224, 185, 101, .34), transparent);
+}
+
+.n7-context-option:hover,
+.n7-context-option:focus-visible {
+    outline: none;
+    border-color: rgba(238, 204, 126, .82);
+    background:
+        linear-gradient(90deg, rgba(151, 85, 35, .42), rgba(57, 34, 20, .84) 46%, rgba(19, 12, 8, .9)),
+        linear-gradient(180deg, rgba(31, 20, 13, .9), rgba(10, 7, 5, .9));
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, .04),
+        inset 0 0 22px rgba(209, 154, 65, .08),
+        0 4px 10px rgba(0, 0, 0, .3);
+    transform: translateX(3px);
+}
+
+.n7-context-option:hover::before,
+.n7-context-option:focus-visible::before {
+    background: linear-gradient(180deg, #76211b, #e2ae57, #76211b);
+}
+
+.n7-context-option.disabled,
+.n7-context-option:disabled {
+    cursor: default;
+    filter: grayscale(.55);
+    opacity: .46;
+    transform: none;
+}
+
+.n7-context-option.readonly {
+    cursor: default;
+}
+
+.n7-context-index {
+    display: grid;
+    width: 24px;
+    height: 36px;
+    place-items: center;
+    border-right: 1px solid rgba(205, 158, 74, .26);
+    color: #7f6847;
+    font-family: "N7Body", sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.n7-context-icon,
+.n7-context-image {
+    display: grid;
+    width: 41px;
+    height: 41px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(222, 181, 96, .56);
+    border-radius: 50%;
+    color: var(--option-icon, #edcf87);
+    background:
+        radial-gradient(circle at 35% 25%, rgba(114, 71, 35, .98), rgba(24, 15, 10, .98) 72%);
+    box-shadow:
+        inset 0 0 0 2px rgba(0, 0, 0, .44),
+        0 2px 5px rgba(0, 0, 0, .35);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.n7-context-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.n7-context-copy {
+    display: block;
+    min-width: 0;
+}
+
+.n7-context-option-head {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.n7-context-option-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    color: #ecd8aa;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .035em;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 0 #000;
+    white-space: nowrap;
+}
+
+.n7-context-option-desc {
+    display: -webkit-box;
+    margin-top: 3px;
+    overflow: hidden;
+    color: #a9906a;
+    font-size: 11px;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.n7-context-status {
+    flex: 0 0 auto;
+    padding: 2px 5px;
+    border: 1px solid rgba(188, 143, 61, .28);
+    border-radius: 2px 5px 2px 5px;
+    color: #b99a62;
+    background: rgba(0, 0, 0, .22);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.n7-context-side {
+    display: grid;
+    width: 22px;
+    place-items: center;
+    color: #d7b96f;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.n7-context-notch {
+    color: rgba(197, 151, 67, .38);
+    font-size: 7px;
+}
+
+.n7-context-progress {
+    position: relative;
+    display: block;
+    height: 5px;
+    margin-top: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(191, 144, 62, .2);
+    border-radius: 2px;
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 12px, rgba(126, 91, 43, .15) 12px 14px);
+}
+
+.n7-context-progress > span {
+    display: block;
+    height: 100%;
+    background:
+        repeating-linear-gradient(90deg, #8a5623 0 12px, #e2b35d 12px 14px);
+    box-shadow: 0 0 8px rgba(217, 167, 75, .22);
+}
+
+.n7-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.n7-metadata span {
+    padding: 3px 6px;
+    border: 1px solid rgba(195, 148, 64, .24);
+    border-radius: 2px 5px 2px 5px;
+    color: #b8a17a;
+    background: rgba(0, 0, 0, .22);
+    font-size: 9px;
+}
+
+.n7-metadata strong {
+    color: #d4b66f;
+}
+
+.n7-context-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 4px 0;
+    color: #6f5d45;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+@keyframes n7-context-arrive {
+    from {
+        opacity: 0;
+        transform: translateX(18px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.n7-menu {
+    position: absolute;
+    z-index: 62;
+    width: min(405px, calc(100vw - 36px));
+    max-height: 86vh;
+    padding: 18px;
+}
+
+.n7-menu.top-left { top: 4.8vh; left: 2vw; animation: n7-slide-left 170ms ease-out both; }
+.n7-menu.top-right { top: 4.8vh; right: 2vw; animation: n7-slide-right 170ms ease-out both; }
+.n7-menu.bottom-left { bottom: 4.8vh; left: 2vw; animation: n7-slide-left 170ms ease-out both; }
+.n7-menu.bottom-right { right: 2vw; bottom: 4.8vh; animation: n7-slide-right 170ms ease-out both; }
+
+.n7-menu-header {
+    min-height: 49px;
+    padding-left: 54px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGRlYTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjYjk4NTJmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZkNDUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI0IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iLjU1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjY3IiBmaWxsPSIjMWIxMjBkIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlNWIyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIzIDYiLz4KICAgIDxwYXRoIGQ9Ik0zMiA4OGMxMC0zMyAyNS00OSA0OC00OXMzOCAxNiA0OCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQyIDkxdjE5bTc2LTE5djE5TTUzIDcybC0xMy0xMG02NyAxMCAxMy0xMCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgwIDIwbDYgMTMgMTQgMi0xMCAxMCAzIDE0LTEzLTctMTMgNyAzLTE0LTEwLTEwIDE0LTJ6IiBmaWxsPSIjOGMyMzFmIiBzdHJva2U9IiNlOGM2NmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iODAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNlYWQ2YTUiPk43PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==") left center / 44px 44px no-repeat;
+}
+
+.n7-menu .n7-option-list {
+    max-height: calc(86vh - 142px);
+}
+
+.n7-menu-value {
+    display: flex;
+    min-width: 70px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    color: #e0c37b;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.n7-menu-arrow {
+    color: #a9823f;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.n7-menu-footer {
+    margin-top: 9px;
+    color: #806d54;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .105em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Radial                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.n7-radial-layer {
+    display: grid;
+    place-items: center;
+}
+
+.n7-radial {
+    position: relative;
+    width: min(590px, 74vh, calc(100vw - 40px));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj4KICA8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InIiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTIzMTciIHN0b3Atb3BhY2l0eT0iLjEyIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzE2MTAwYyIgc3RvcC1vcGFjaXR5PSIuMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMzAwIiByPSIyNjAiIGZpbGw9InVybCgjcikiIHN0cm9rZT0iI2M3OWI0ZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI4IDkiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2I1NjI5IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyBmaWxsPSIjZDZiNTZmIiBvcGFjaXR5PSIuOCI+CiAgICA8cGF0aCBkPSJNMzAwIDIwbDE0IDQyLTE0IDIxLTE0LTIxeiIvPjxwYXRoIGQ9Ik0zMDAgNTgwbDE0LTQyLTE0LTIxLTE0IDIxeiIvPgogICAgPHBhdGggZD0iTTIwIDMwMGw0Mi0xNCAyMSAxNC0yMSAxNHoiLz48cGF0aCBkPSJNNTgwIDMwMGwtNDItMTQtMjEgMTQgMjEgMTR6Ii8+CiAgPC9nPgogIDxnIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZTVjZjljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDx0ZXh0IHg9IjMwMCIgeT0iNTgiPk48L3RleHQ+PHRleHQgeD0iMzAwIiB5PSI1NTgiPlM8L3RleHQ+PHRleHQgeD0iNDgiIHk9IjMwOCI+VzwvdGV4dD48dGV4dCB4PSI1NTIiIHk9IjMwOCI+RTwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .5));
+    animation: n7-radial-in 180ms ease-out both;
+}
+
+.n7-radial::after {
+    position: absolute;
+    inset: 17%;
+    content: "";
+    border: 1px dashed rgba(215, 179, 99, .24);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.n7-radial-item {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: 108px;
+    min-height: 82px;
+    padding: 8px;
+    place-items: center;
+    border: 1px solid rgba(204, 160, 76, .56);
+    border-radius: 50% 50% 44% 44%;
+    color: #e9d4a5;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        radial-gradient(circle at 35% 25%, rgba(95, 57, 28, .98), rgba(20, 13, 9, .98) 72%);
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .45), 0 8px 16px rgba(0, 0, 0, .44);
+    cursor: pointer;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    transition: transform 110ms ease, filter 110ms ease, border-color 110ms ease;
+}
+
+.n7-radial-item:hover,
+.n7-radial-item:focus-visible {
+    outline: none;
+    border-color: #f0d589;
+    filter: brightness(1.15);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.n7-radial-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(231, 199, 119, .48);
+    border-radius: 50%;
+    color: #edce83;
+    background: rgba(0, 0, 0, .33);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.n7-radial-label {
+    display: block;
+    max-width: 90px;
+    overflow: hidden;
+    color: #e8d2a4;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .035em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.n7-radial-center {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 116px;
+    height: 116px;
+    padding-top: 61px;
+    place-items: center;
+    border: 2px solid #d0a75a;
+    border-radius: 50%;
+    color: #e9d29b;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGRlYTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjYjk4NTJmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZkNDUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI0IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iLjU1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjY3IiBmaWxsPSIjMWIxMjBkIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlNWIyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIzIDYiLz4KICAgIDxwYXRoIGQ9Ik0zMiA4OGMxMC0zMyAyNS00OSA0OC00OXMzOCAxNiA0OCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQyIDkxdjE5bTc2LTE5djE5TTUzIDcybC0xMy0xMG02NyAxMCAxMy0xMCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgwIDIwbDYgMTMgMTQgMi0xMCAxMCAzIDE0LTEzLTctMTMgNyAzLTE0LTEwLTEwIDE0LTJ6IiBmaWxsPSIjOGMyMzFmIiBzdHJva2U9IiNlOGM2NmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iODAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNlYWQ2YTUiPk43PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==") center 10px / 57px 57px no-repeat,
+        radial-gradient(circle at 35% 25%, #51301a, #17100b 70%);
+    box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .5), 0 9px 19px rgba(0, 0, 0, .52);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
+}
+
+.n7-radial-center:hover,
+.n7-radial-center:focus-visible {
+    outline: none;
+    filter: brightness(1.16);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Skill check                                                                */
+/* -------------------------------------------------------------------------- */
+
+.n7-skill-layer {
+    display: grid;
+    place-items: center;
+}
+
+.n7-skill {
+    width: min(550px, calc(100vw - 42px));
+    padding: 18px 22px 20px 116px;
+    background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9Im0iPjxzdG9wIHN0b3AtY29sb3I9IiNjNzlkNTgiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzcyNTIyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIxMTUwZSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjgyIiBmaWxsPSIjMTcxMDBiIiBzdHJva2U9IiNjNTliNGQiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxnIGZpbGw9InVybCgjbSkiIHN0cm9rZT0iI2UzYzE3NiIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMzUiIHI9IjIzIi8+PGNpcmNsZSBjeD0iMTM4IiBjeT0iNjIiIHI9IjIzIi8+PGNpcmNsZSBjeD0iMTM4IiBjeT0iMTE4IiByPSIyMyIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMTQ1IiByPSIyMyIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMTE4IiByPSIyMyIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNjIiIHI9IjIzIi8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjE3IiBmaWxsPSIjNmYxZDE5IiBzdHJva2U9IiNlMWJkNmQiIHN0cm9rZS13aWR0aD0iMyIvPgo8L3N2Zz4K") 20px center / 80px 80px no-repeat,
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cGF0aCBkPSJNMCAxNmg2NE0wIDMyaDY0TTAgNDhoNjQiIHN0cm9rZT0iI2IzOTE1NyIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTE2IDB2NjRNNDggMHY2NCIgc3Ryb2tlPSIjOGQyYTIzIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==") repeat,
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+CiAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii43MiIgbnVtT2N0YXZlcz0iMyIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjE2Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=") repeat,
+        linear-gradient(145deg, rgba(67, 39, 22, .985), rgba(18, 12, 9, .992));
+    animation: n7-rise 150ms ease-out both;
+}
+
+.n7-skill-track {
+    position: relative;
+    height: 24px;
+    margin-top: 15px;
+    overflow: hidden;
+    border: 1px solid #8b612c;
+    border-radius: 3px 8px 3px 8px;
+    background: linear-gradient(180deg, #100b08, #2b1a10);
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, .68);
+}
+
+.n7-skill-track::after {
+    position: absolute;
+    inset: 5px;
+    content: "";
+    border-top: 1px dashed rgba(231, 203, 139, .15);
+    border-bottom: 1px dashed rgba(231, 203, 139, .15);
+}
+
+.n7-skill-zone {
+    position: absolute;
+    z-index: 1;
+    top: 4px;
+    bottom: 4px;
+    border: 1px solid #efd48d;
+    border-radius: 2px 5px 2px 5px;
+    background: linear-gradient(90deg, #5d7e58, #89a36f);
+    box-shadow: 0 0 9px rgba(127, 169, 104, .4);
+}
+
+.n7-skill-marker {
+    position: absolute;
+    z-index: 3;
+    top: 1px;
+    bottom: 1px;
+    width: 4px;
+    border-radius: 2px;
+    background: #f4d686;
+    box-shadow: 0 0 8px #f0c862;
+}
+
+.n7-skill-key {
+    position: absolute;
+    top: 18px;
+    left: 48px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid #ecd28b;
+    border-radius: 50%;
+    color: #211308;
+    background: radial-gradient(circle at 35% 25%, #f0d88e, #a8742d);
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .36);
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.n7-skill-stage {
+    margin-top: 8px;
+    color: #9f8967;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animation                                                                  */
+/* -------------------------------------------------------------------------- */
+
+@keyframes n7-notify-in {
+    from { opacity: 0; transform: translateX(22px) scale(.97); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes n7-pop {
+    from { opacity: 0; filter: brightness(.7); }
+    to { opacity: 1; filter: brightness(1); }
+}
+
+@keyframes n7-rise {
+    from { opacity: 0; transform: translateY(13px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes n7-slide-left {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes n7-slide-right {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes n7-radial-in {
+    from { opacity: 0; transform: scale(.9) rotate(-4deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes n7-gallop {
+    from { transform: translateY(-1px) rotate(-1deg); }
+    to { transform: translateY(2px) rotate(1.5deg); }
+}
+
+@media (max-width: 720px) {
+    .n7-circle-wrap.left-side {
+        left: 14px;
+        bottom: 70px;
+    }
+
+    .n7-context,
+    .n7-menu {
+        right: 14px !important;
+        left: 14px !important;
+        width: auto;
+    }
+
+    .n7-radial-item {
+        width: 88px;
+        min-height: 72px;
+    }
+
+    .n7-radial-center {
+        width: 98px;
+        height: 98px;
+        padding-top: 51px;
+        background-size: 47px 47px, auto;
+    }
+
+    .n7-skill {
+        padding-left: 90px;
+        background-size: 58px 58px, auto, auto, auto;
+        background-position: 17px center, 0 0, 0 0, 0 0;
+    }
+}
+
+.n7-notification.has-custom-icon .n7-notify-icon {
+    color: #f1dba7;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InIiIGN4PSIzNSUiIGN5PSIzMCUiPjxzdG9wIHN0b3AtY29sb3I9IiNiNjRhM2MiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iIzdmMjExZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ5MTAwZiIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjQiIHN0ZERldmlhdGlvbj0iMyIgZmxvb2Qtb3BhY2l0eT0iLjUiLz48L2ZpbHRlcj48L2RlZnM+CiAgPHBhdGggZmlsdGVyPSJ1cmwoI3MpIiBkPSJNNjAgNmwxMSA4IDE0LTIgNyAxMiAxNCA0LTEgMTQgOSAxMS04IDEyIDQgMTQtMTIgOC0zIDE0LTE0IDEtMTAgMTAtMTItNy0xNCA1LTgtMTItMTQtMy0xLTE0LTEwLTEwIDctMTMtNS0xNCAxMi04IDMtMTQgMTQtMnoiIGZpbGw9InVybCgjcikiIHN0cm9rZT0iI2Q1N2Q2NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNTUiLz4KICA8dGV4dCB4PSI2MCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZTZiMTllIj5ONzwvdGV4dD4KPC9zdmc+Cg==");
+}
+
+    </style>
+</head>
+<body style="background: transparent !important; background-color: transparent !important;">
+    <div id="app" aria-live="polite"></div>
+    <script id="node7-redm-runtime">
+(() => {
+    'use strict';
+
+    const app = document.getElementById('app');
+
+    // RedM CEF can paint a black surface when dark color-scheme is inherited.
+    // Force the NUI document and root to remain transparent at all times.
+    document.documentElement.style.setProperty('color-scheme', 'normal', 'important');
+    document.documentElement.style.setProperty('background', 'transparent', 'important');
+    document.documentElement.style.setProperty('background-color', 'transparent', 'important');
+    document.body.style.setProperty('background', 'transparent', 'important');
+    document.body.style.setProperty('background-color', 'transparent', 'important');
+    app.style.setProperty('background', 'transparent', 'important');
+    app.style.setProperty('background-color', 'transparent', 'important');
+    const resourceName = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'ox_lib';
+    document.documentElement.dataset.node7Ui = 'frontier-v3';
+
+    const state = {
+        locale: {},
+        modal: null,
+        context: null,
+        menu: null,
+        radial: null,
+        progress: null,
+        skill: null,
+        textUi: null,
+        visible: true,
+    };
+
+    const esc = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+    const rich = (value) => esc(value)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    const post = async (eventName, data = {}) => {
+        try {
+            const response = await fetch(`https://${resourceName}/${eventName}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+                body: JSON.stringify(data),
+            });
+            const text = await response.text();
+            if (!text) return null;
+            try { return JSON.parse(text); } catch (_) { return text; }
+        } catch (_) {
+            return null;
+        }
+    };
+
+    const symbolFor = (icon, fallback = '•') => {
+        if (Array.isArray(icon)) icon = icon[1];
+        const name = String(icon || '').toLowerCase();
+        const map = {
+            check: '✓', success: '✓', circlecheck: '✓',
+            x: '×', cross: '×', error: '×', ban: '×',
+            warning: '!', triangleexclamation: '!',
+            info: 'i', circleinfo: 'i', question: '?',
+            horse: '♞', horseshoe: 'Ω', wagon: 'W', truck: 'W', truckfast: 'W',
+            gun: 'G', weapon: 'G', revolver: 'G', crosshairs: '⊕',
+            user: 'P', person: 'P', people: 'P', users: 'P',
+            map: 'M', location: 'M', locationdot: 'M', compass: 'N',
+            book: 'B', journal: 'B', message: '✦', campground: '⌂', campfire: '⌂',
+            settings: '⚙', gear: '⚙', money: '$', dollar: '$', coins: '$',
+            bag: 'B', bagshopping: 'B', box: '□', crate: '□', key: 'K', lock: 'L', unlock: 'U',
+            star: '★', shield: '◆', crown: '♛', heart: '♥', skull: '☠',
+            arrowleft: '‹', arrowright: '›', chevronright: '›', xmark: '×',
+        };
+        if (map[name]) return map[name];
+        if (name) return name.charAt(0).toUpperCase();
+        return fallback;
+    };
+
+    const sizeClass = (size) => ['sm', 'lg', 'xl'].includes(size) ? size : '';
+
+    const embeddedAssets = {
+        'node7-crest.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGRlYTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjYjk4NTJmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZkNDUxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI0IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iLjU1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjY3IiBmaWxsPSIjMWIxMjBkIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlNWIyYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIzIDYiLz4KICAgIDxwYXRoIGQ9Ik0zMiA4OGMxMC0zMyAyNS00OSA0OC00OXMzOCAxNiA0OCA0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQyIDkxdjE5bTc2LTE5djE5TTUzIDcybC0xMy0xMG02NyAxMCAxMy0xMCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTgwIDIwbDYgMTMgMTQgMi0xMCAxMCAzIDE0LTEzLTctMTMgNyAzLTE0LTEwLTEwIDE0LTJ6IiBmaWxsPSIjOGMyMzFmIiBzdHJva2U9IiNlOGM2NmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iODAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNlYWQ2YTUiPk43PC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==',
+        'node7-horse-run.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMTEwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjBkMjhjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTg2ZDI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPGcgZmlsbD0idXJsKCNnKSIgc3Ryb2tlPSIjMjQxNDA4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMwIDU2YzE4LTI2IDU0LTM3IDkyLTI1bDI0LTE5IDIyIDQgMTQgMTctOSAxNC0zMSAxYy0xNCAyNC0zNyAzNC02OCAyOEw0MyA4OCAxNCA4MiA0IDY2eiIvPgogICAgPHBhdGggZD0iTTE0MyAzMWwxMS0yMyAxNi00IDE3IDEwLTUgMTktMjIgN3oiLz4KICAgIDxwYXRoIGQ9Ik0xNjYgNmw5LTYgNSAxMnoiLz4KICAgIDxjaXJjbGUgY3g9IjE3MyIgY3k9IjE4IiByPSIzIiBmaWxsPSIjMWIwZjA4IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik00MSA1MUMyMCAzOCA4IDQ0IDAgNTdjMTctNCAyNSA5IDM2IDE1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY3IDczTDUwIDEwMSAyNSAxMDhNOTQgNzZsLTMgMjUgMjAgOE0xMjIgNjlsMjQgMjcgMjggMTBNMTM5IDU4bDI3IDIwIDIyIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo='
+    };
+    const asset = (name) => embeddedAssets[name] || `./assets/${name}`;
+    const horseMark = `<img src="${asset('node7-horse-run.svg')}" alt="" aria-hidden="true">`;
+
+
+    function removeById(id) {
+        const element = document.getElementById(id);
+        if (element) element.remove();
+    }
+
+    function applyStyle(element, style) {
+        if (!style || typeof style !== 'object') return;
+        Object.entries(style).forEach(([key, value]) => {
+            if (value == null) return;
+            try {
+                const cssKey = key.replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`);
+                element.style.setProperty(cssKey, String(value));
+            } catch (_) {}
+        });
+    }
+
+    /* Notifications */
+    function ensureNotifyStack(position) {
+        const safe = ['top', 'top-right', 'top-left', 'bottom', 'bottom-right', 'bottom-left', 'center-right', 'center-left'].includes(position)
+            ? position : 'top-right';
+        const id = `n7-notify-${safe}`;
+        let stack = document.getElementById(id);
+        if (!stack) {
+            stack = document.createElement('div');
+            stack.id = id;
+            stack.className = `n7-notify-stack ${safe}`;
+            app.appendChild(stack);
+        }
+        return stack;
+    }
+
+    function showNotification(data = {}) {
+        const stack = ensureNotifyStack(data.position || 'top-right');
+        const id = data.id ? `n7-toast-${String(data.id).replace(/[^a-zA-Z0-9_-]/g, '')}` : `n7-toast-${Date.now()}-${Math.random()}`;
+        removeById(id);
+
+        const type = ['success', 'error', 'warning', 'info'].includes(data.type) ? data.type : 'info';
+        const duration = Math.max(500, Number(data.duration) || 3500);
+        const toast = document.createElement('article');
+        toast.id = id;
+        toast.className = `n7-notification ${type}${data.icon ? ' has-custom-icon' : ''}`;
+        toast.innerHTML = `
+            <div class="n7-notify-icon">${esc(symbolFor(data.icon, type === 'success' ? '✓' : type === 'error' ? '×' : type === 'warning' ? '!' : 'i'))}</div>
+            <div class="n7-notify-copy">
+                ${data.title ? `<div class="n7-notify-title">${esc(data.title)}</div>` : ''}
+                ${data.description ? `<div class="n7-notify-description">${rich(data.description)}</div>` : ''}
+            </div>
+            ${data.showDuration === false ? '' : '<div class="n7-notify-timer"></div>'}`;
+        applyStyle(toast, data.style);
+        stack.appendChild(toast);
+
+        const timer = toast.querySelector('.n7-notify-timer');
+        if (timer) {
+            timer.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration, easing: 'linear', fill: 'forwards' });
+        }
+
+        setTimeout(() => {
+            toast.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(12px)' }], { duration: 150, fill: 'forwards' });
+            setTimeout(() => toast.remove(), 155);
+        }, duration);
+    }
+
+    /* Text UI */
+    function showTextUi(data = {}) {
+        removeById('n7-textui');
+        const box = document.createElement('div');
+        const position = ['right-center', 'left-center', 'top-center', 'bottom-center'].includes(data.position) ? data.position : 'right-center';
+        box.id = 'n7-textui';
+        box.className = `n7-textui ${position}`;
+        applyStyle(box, data.style);
+
+        const text = String(data.text || '');
+        const keyMatch = text.match(/^\s*\[([^\]]+)\]\s*(.*)$/);
+        const key = keyMatch ? keyMatch[1] : symbolFor(data.icon, 'E');
+        const copy = keyMatch ? keyMatch[2] : text;
+        box.innerHTML = `<span class="n7-keycap">${esc(key)}</span><span>${esc(copy)}</span>`;
+        app.appendChild(box);
+        state.textUi = data;
+    }
+
+    function hideTextUi() {
+        removeById('n7-textui');
+        state.textUi = null;
+    }
+
+    /* Progress */
+    function stopProgress(remove = true) {
+        const current = state.progress;
+        if (current?.raf) cancelAnimationFrame(current.raf);
+        if (current?.finishTimer) clearTimeout(current.finishTimer);
+        if (remove) removeById('n7-progress');
+        state.progress = null;
+    }
+
+    function startProgress(data = {}) {
+        stopProgress(true);
+
+        const duration = Math.max(100, Number(data.duration) || 1000);
+        const started = performance.now();
+        const wrapper = document.createElement('div');
+        wrapper.id = 'n7-progress';
+        wrapper.className = 'n7-circle-wrap left-side';
+        wrapper.innerHTML = `
+            <div class="n7-circle-frame">
+                <svg class="n7-circle-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="n7-circle-outer" cx="60" cy="60" r="57"></circle>
+                    <circle class="n7-circle-bg" cx="60" cy="60" r="49"></circle>
+                    <circle class="n7-circle-fg" cx="60" cy="60" r="49"></circle>
+                </svg>
+                <div class="n7-circle-copy">
+                    <div class="n7-circle-percent">0%</div>
+                    <div class="n7-circle-label">${esc(data.label || 'Working')}</div>
+                </div>
+            </div>
+            ${data.canCancel ? '<div class="n7-circle-hint">Backspace to cancel</div>' : ''}`;
+        app.appendChild(wrapper);
+
+        const ring = wrapper.querySelector('.n7-circle-fg');
+        const percent = wrapper.querySelector('.n7-circle-percent');
+        const circumference = 2 * Math.PI * 49;
+        ring.style.strokeDasharray = String(circumference);
+        ring.style.strokeDashoffset = String(circumference);
+
+        const progressState = {
+            wrapper,
+            ring,
+            percent,
+            duration,
+            started,
+            raf: null,
+            finishTimer: null,
+        };
+        state.progress = progressState;
+
+        const update = (now) => {
+            if (state.progress !== progressState) return;
+
+            const value = Math.min(100, ((now - started) / duration) * 100);
+            progressState.ring.style.strokeDashoffset = String(circumference * (1 - value / 100));
+            progressState.percent.textContent = `${Math.floor(value)}%`;
+
+            if (value >= 100) {
+                post('progressComplete', {});
+                progressState.finishTimer = setTimeout(() => {
+                    if (state.progress === progressState) stopProgress(true);
+                }, 100);
+                return;
+            }
+
+            progressState.raf = requestAnimationFrame(update);
+        };
+
+        progressState.raf = requestAnimationFrame(update);
+    }
+
+    /* Modal helpers */
+    function closeModal(remove = true) {
+        if (remove) removeById('n7-modal-layer');
+        state.modal = null;
+    }
+
+    function createModal(size = '') {
+        closeModal(true);
+        const layer = document.createElement('div');
+        layer.id = 'n7-modal-layer';
+        layer.className = 'n7-layer n7-modal-layer n7-interactive';
+        const panel = document.createElement('section');
+        panel.className = `n7-window n7-modal ${sizeClass(size)}`;
+        layer.appendChild(panel);
+        app.appendChild(layer);
+        return { layer, panel };
+    }
+
+    function showAlert(data = {}) {
+        const { layer, panel } = createModal(data.size || 'sm');
+        state.modal = { type: 'alert', data };
+        panel.innerHTML = `
+            <header class="n7-modal-header">
+                <div>
+                    <div class="n7-kicker">Frontier Notice</div>
+                    <h1 class="n7-title">${esc(data.header || 'Notice')}</h1>
+                </div>
+            </header>
+            <div class="n7-rule"></div>
+            <div class="n7-richtext">${rich(data.content || '')}</div>
+            <div class="n7-modal-actions">
+                ${data.cancel === false ? '' : `<button class="n7-btn" data-alert="cancel">${esc(data.labels?.cancel || 'Cancel')}</button>`}
+                <button class="n7-btn primary" data-alert="confirm">${esc(data.labels?.confirm || 'Confirm')}</button>
+            </div>`;
+
+        panel.querySelectorAll('[data-alert]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const result = button.dataset.alert;
+                closeModal(true);
+                post('closeAlert', result);
+            });
+        });
+        layer.querySelector('.n7-btn.primary')?.focus();
+    }
+
+    function buildInput(row, index) {
+        const field = document.createElement('div');
+        field.className = 'n7-field';
+        field.dataset.index = String(index);
+        const type = row.type || 'input';
+        const id = `n7-input-${index}`;
+
+        if (type === 'checkbox') {
+            field.innerHTML = `
+                <label class="n7-check-row" for="${id}">
+                    <input id="${id}" data-input-index="${index}" type="checkbox" ${row.checked || row.default ? 'checked' : ''} ${row.disabled ? 'disabled' : ''}>
+                    <span><span class="n7-field-label">${esc(row.label || `Option ${index + 1}`)}</span>${row.description ? `<small style="display:block;margin-top:3px">${esc(row.description)}</small>` : ''}</span>
+                </label>`;
+            return field;
+        }
+
+        const label = document.createElement('label');
+        label.htmlFor = id;
+        label.innerHTML = `${esc(row.label || `Field ${index + 1}`)}${row.required ? ' <span style="color:var(--gold)">*</span>' : ''}`;
+        field.appendChild(label);
+        if (row.description) {
+            const small = document.createElement('small');
+            small.textContent = row.description;
+            field.appendChild(small);
+        }
+
+        let input;
+        if (type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'n7-textarea';
+            input.value = row.default ?? '';
+            input.rows = row.autosize ? 3 : 4;
+        } else if (type === 'select' || type === 'multi-select') {
+            input = document.createElement('select');
+            input.className = 'n7-select';
+            if (type === 'multi-select') input.multiple = true;
+            if (!row.required && type === 'select') {
+                const empty = document.createElement('option');
+                empty.value = '';
+                empty.textContent = row.placeholder || 'Select an option';
+                input.appendChild(empty);
+            }
+            (row.options || []).forEach((option) => {
+                const element = document.createElement('option');
+                element.value = option.value;
+                element.textContent = option.label ?? option.value;
+                const defaults = Array.isArray(row.default) ? row.default.map(String) : [String(row.default ?? '')];
+                element.selected = option.default === true || defaults.includes(String(option.value));
+                input.appendChild(element);
+            });
+        } else if (type === 'slider') {
+            const wrap = document.createElement('div');
+            wrap.className = 'n7-range-row';
+            input = document.createElement('input');
+            input.type = 'range';
+            input.min = row.min ?? 0;
+            input.max = row.max ?? 100;
+            input.step = row.step ?? 1;
+            input.value = row.default ?? row.min ?? 0;
+            const output = document.createElement('output');
+            output.value = input.value;
+            output.textContent = input.value;
+            input.addEventListener('input', () => { output.value = input.value; output.textContent = input.value; });
+            wrap.append(input, output);
+            input.className = '';
+            input.id = id;
+            input.dataset.inputIndex = String(index);
+            if (row.disabled) input.disabled = true;
+            field.appendChild(wrap);
+            return field;
+        } else if (type === 'date-range') {
+            const wrap = document.createElement('div');
+            wrap.style.display = 'grid';
+            wrap.style.gridTemplateColumns = '1fr 1fr';
+            wrap.style.gap = '8px';
+            const defaults = Array.isArray(row.default) ? row.default : [];
+            ['start', 'end'].forEach((part, subIndex) => {
+                const date = document.createElement('input');
+                date.type = 'date';
+                date.className = 'n7-input';
+                date.dataset.inputIndex = String(index);
+                date.dataset.rangePart = part;
+                date.value = toDateValue(defaults[subIndex]);
+                date.disabled = !!row.disabled;
+                wrap.appendChild(date);
+            });
+            field.appendChild(wrap);
+            return field;
+        } else {
+            input = document.createElement('input');
+            input.className = 'n7-input';
+            const typeMap = { number: 'number', date: 'date', time: 'time', color: 'color' };
+            input.type = row.password ? 'password' : (typeMap[type] || 'text');
+            input.value = type === 'date' ? toDateValue(row.default) : (row.default ?? '');
+            if (row.min != null) input.min = row.min;
+            if (row.max != null) input.max = row.max;
+            if (row.step != null) input.step = row.step;
+            if (row.minLength != null) input.minLength = row.minLength;
+            if (row.maxLength != null) input.maxLength = row.maxLength;
+        }
+
+        input.id = id;
+        input.dataset.inputIndex = String(index);
+        input.placeholder = row.placeholder || '';
+        input.disabled = !!row.disabled;
+        input.required = !!row.required;
+        field.appendChild(input);
+        return field;
+    }
+
+    function toDateValue(value) {
+        if (!value) return '';
+        if (typeof value === 'number') {
+            const date = new Date(value);
+            if (!Number.isNaN(date.getTime())) return date.toISOString().slice(0, 10);
+        }
+        return String(value).slice(0, 10);
+    }
+
+    function convertDate(value, returnString) {
+        if (!value || returnString) return value || null;
+        const timestamp = new Date(`${value}T00:00:00`).getTime();
+        return Number.isNaN(timestamp) ? null : timestamp;
+    }
+
+    function showInput(data = {}) {
+        const options = data.options || {};
+        const { panel } = createModal(options.size || 'lg');
+        state.modal = { type: 'input', data };
+        panel.innerHTML = `
+            <header class="n7-modal-header">
+                <div>
+                    <div class="n7-kicker">Record &amp; Submit</div>
+                    <h1 class="n7-title">${esc(data.heading || 'Input')}</h1>
+                </div>
+            </header>
+            <div class="n7-rule"></div>`;
+        const form = document.createElement('form');
+        form.className = 'n7-input-grid';
+        (data.rows || []).forEach((row, index) => form.appendChild(buildInput(row, index)));
+        const error = document.createElement('div');
+        error.className = 'n7-input-error hidden';
+        error.textContent = 'Complete all required fields.';
+        form.appendChild(error);
+        const actions = document.createElement('div');
+        actions.className = 'n7-modal-actions';
+        actions.innerHTML = `${options.allowCancel === false ? '' : '<button type="button" class="n7-btn" data-input-cancel>Cancel</button>'}<button type="submit" class="n7-btn primary">Submit</button>`;
+        form.appendChild(actions);
+        panel.appendChild(form);
+
+        form.querySelector('[data-input-cancel]')?.addEventListener('click', () => {
+            closeModal(true);
+            post('inputData', null);
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const values = [];
+            let valid = true;
+            (data.rows || []).forEach((row, index) => {
+                const inputs = [...form.querySelectorAll(`[data-input-index="${index}"]`)];
+                let value = null;
+                switch (row.type) {
+                    case 'checkbox': value = !!inputs[0]?.checked; break;
+                    case 'number':
+                    case 'slider': value = inputs[0]?.value === '' ? null : Number(inputs[0].value); break;
+                    case 'multi-select': value = [...(inputs[0]?.selectedOptions || [])].map((item) => item.value); break;
+                    case 'date': value = convertDate(inputs[0]?.value, row.returnString); break;
+                    case 'date-range': value = [convertDate(inputs[0]?.value, row.returnString), convertDate(inputs[1]?.value, row.returnString)]; break;
+                    default: value = inputs[0]?.value ?? null;
+                }
+                if (row.required) {
+                    const empty = value == null || value === '' || (Array.isArray(value) && (value.length === 0 || value.some((entry) => entry == null || entry === '')));
+                    if (empty) valid = false;
+                }
+                values.push(value);
+            });
+            if (!valid) {
+                error.classList.remove('hidden');
+                return;
+            }
+            closeModal(true);
+            post('inputData', values);
+        });
+        form.querySelector('input:not([type="checkbox"]), select, textarea')?.focus();
+    }
+
+    /* Context */
+    function normalizeOptions(options) {
+        if (Array.isArray(options)) return options.map((value, index) => ({ id: index, value }));
+        return Object.entries(options || {}).map(([key, value]) => {
+            const numeric = /^\d+$/.test(key);
+            return { id: numeric ? Number(key) : key, value };
+        });
+    }
+
+    function metadataHtml(metadata) {
+        if (!metadata) return '';
+        if (typeof metadata === 'string') return `<div class="n7-metadata"><span>${esc(metadata)}</span></div>`;
+        if (Array.isArray(metadata)) return `<div class="n7-metadata">${metadata.map((item) => `<span>${esc(typeof item === 'object' ? `${item.label || ''}: ${item.value ?? ''}` : item)}</span>`).join('')}</div>`;
+        return `<div class="n7-metadata">${Object.entries(metadata).map(([key, value]) => `<span><strong>${esc(key)}:</strong> ${esc(value)}</span>`).join('')}</div>`;
+    }
+
+    function showContext(data = {}) {
+        removeById('n7-context');
+
+        const entries = normalizeOptions(data.options);
+        const panel = document.createElement('section');
+        panel.id = 'n7-context';
+        panel.className = 'n7-context n7-interactive';
+        const hasBack = !!data.menu;
+
+        panel.innerHTML = `
+            <div class="n7-context-shell">
+                <div class="n7-context-spine" aria-hidden="true"></div>
+                <header class="n7-context-head">
+                    <div class="n7-context-brand">
+                        <img src="${asset('node7-crest.svg')}" alt="" aria-hidden="true">
+                        <div>
+                            <span class="n7-context-kicker">County Services Ledger</span>
+                            <h1 class="n7-context-title">${esc(data.title || 'Frontier Services')}</h1>
+                        </div>
+                    </div>
+                    <div class="n7-context-actions">
+                        ${hasBack ? '<button class="n7-context-control" data-context-back type="button"><span>‹</span> Back</button>' : ''}
+                        ${data.canClose === false ? '' : '<button class="n7-context-control close" data-context-close type="button">Close <span>×</span></button>'}
+                    </div>
+                </header>
+                <div class="n7-context-rule" aria-hidden="true"><span></span></div>
+                <div class="n7-context-summary">
+                    <span>${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}</span>
+                    <span>Select an option to continue</span>
+                </div>
+                <div class="n7-context-list" role="menu"></div>
+                <footer class="n7-context-footer">
+                    <span>NODE7 Frontier Interface</span>
+                    <span>Esc / Backspace to close</span>
+                </footer>
+            </div>`;
+
+        const list = panel.querySelector('.n7-context-list');
+
+        entries.forEach(({ id, value }, index) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = `n7-context-option${value.disabled ? ' disabled' : ''}${value.readOnly ? ' readonly' : ''}`;
+            item.disabled = !!value.disabled;
+            item.setAttribute('role', 'menuitem');
+
+            const image = value.image
+                ? `<span class="n7-context-image"><img src="${esc(value.image)}" alt=""></span>`
+                : `<span class="n7-context-icon" style="${value.iconColor ? `--option-icon:${esc(value.iconColor)}` : ''}">${esc(symbolFor(value.icon, '•'))}</span>`;
+
+            const status = value.disabled
+                ? '<span class="n7-context-status">Unavailable</span>'
+                : value.readOnly
+                    ? '<span class="n7-context-status">Information</span>'
+                    : '';
+
+            const progress = value.progress != null
+                ? `<span class="n7-context-progress" aria-label="${Math.max(0, Math.min(100, Number(value.progress) || 0))}%">
+                       <span style="width:${Math.max(0, Math.min(100, Number(value.progress) || 0))}%"></span>
+                   </span>`
+                : '';
+
+            item.innerHTML = `
+                <span class="n7-context-index">${String(index + 1).padStart(2, '0')}</span>
+                ${image}
+                <span class="n7-context-copy">
+                    <span class="n7-context-option-head">
+                        <span class="n7-context-option-title">${esc(value.title || id)}</span>
+                        ${status}
+                    </span>
+                    ${value.description ? `<span class="n7-context-option-desc">${esc(value.description)}</span>` : ''}
+                    ${metadataHtml(value.metadata)}
+                    ${progress}
+                </span>
+                <span class="n7-context-side">${value.menu || value.arrow ? '<span>›</span>' : '<span class="n7-context-notch">◆</span>'}</span>`;
+
+            if (!value.disabled && !value.readOnly) {
+                item.addEventListener('click', () => {
+                    if (value.menu) post('openContext', { id: value.menu, back: false });
+                    else post('clickContext', id);
+                });
+            }
+
+            list.appendChild(item);
+        });
+
+        panel.querySelector('[data-context-back]')?.addEventListener('click', () => post('openContext', { id: data.menu, back: true }));
+        panel.querySelector('[data-context-close]')?.addEventListener('click', () => {
+            removeById('n7-context');
+            state.context = null;
+            post('closeContext', {});
+        });
+
+        app.appendChild(panel);
+        state.context = data;
+    }
+
+    function hideContext() {
+        removeById('n7-context');
+        state.context = null;
+    }
+
+    /* Menu */
+    function closeMenu(key) {
+        removeById('n7-menu');
+        state.menu = null;
+        post('closeMenu', key || null);
+    }
+
+    function showMenu(data = {}) {
+        removeById('n7-menu');
+        const position = ['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(data.position) ? data.position : 'top-left';
+        const panel = document.createElement('section');
+        panel.id = 'n7-menu';
+        panel.className = `n7-window n7-menu ${position} n7-interactive`;
+        panel.innerHTML = `
+            <header class="n7-menu-header"><div class="n7-kicker">Selection</div><h1 class="n7-title">${esc(data.title || 'Menu')}</h1></header>
+            <div class="n7-rule"></div>
+            <div class="n7-option-list"></div>
+            <div class="n7-menu-footer">Arrows navigate · Enter selects${data.canClose === false ? '' : ' · Backspace closes'}</div>`;
+        app.appendChild(panel);
+
+        const menuState = {
+            data,
+            panel,
+            selected: Math.max(0, Math.min((data.items || []).length - 1, Number(data.startItemIndex) || 0)),
+            valueIndexes: (data.items || []).map((item) => Math.max(0, (Number(item.defaultIndex) || 1) - 1)),
+        };
+        state.menu = menuState;
+
+        function render() {
+            const list = panel.querySelector('.n7-option-list');
+            list.innerHTML = '';
+            (data.items || []).forEach((item, index) => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = `n7-option${index === menuState.selected ? ' selected' : ''}${item.disabled ? ' disabled' : ''}`;
+                option.disabled = !!item.disabled;
+                const values = item.values || [];
+                const current = values[menuState.valueIndexes[index]];
+                const currentLabel = current && typeof current === 'object' ? current.label : current;
+                option.innerHTML = `
+                    <span class="n7-option-icon" style="${item.iconColor ? `color:${esc(item.iconColor)}` : ''}">${esc(symbolFor(item.icon, String(index + 1)))}</span>
+                    <span>
+                        <span class="n7-option-title">${esc(item.label || `Option ${index + 1}`)}</span>
+                        ${item.description ? `<span class="n7-option-desc" style="display:block">${esc(item.description)}</span>` : ''}
+                    </span>
+                    <span class="n7-menu-value">
+                        ${values.length ? `<span class="n7-menu-arrow">‹</span><span>${esc(currentLabel ?? '')}</span><span class="n7-menu-arrow">›</span>` : item.checked != null ? `<input class="n7-menu-check" type="checkbox" ${item.checked ? 'checked' : ''}>` : ''}
+                    </span>
+                    ${item.progress != null ? `<span class="n7-option-progress"><span style="width:${Math.max(0, Math.min(100, Number(item.progress) || 0))}%"></span></span>` : ''}`;
+                option.addEventListener('mouseenter', () => select(index));
+                option.addEventListener('click', () => {
+                    select(index);
+                    if (values.length) side(1);
+                    else if (item.checked != null) toggleCheck();
+                    else confirm();
+                });
+                list.appendChild(option);
+            });
+        }
+
+        function select(index) {
+            const next = Math.max(0, Math.min((data.items || []).length - 1, index));
+            if (next === menuState.selected) return;
+            menuState.selected = next;
+            render();
+            post('changeSelected', [next]);
+        }
+
+        function move(amount) {
+            const items = data.items || [];
+            if (!items.length) return;
+            let next = menuState.selected;
+            do {
+                next = (next + amount + items.length) % items.length;
+            } while (items[next]?.disabled && next !== menuState.selected);
+            select(next);
+            panel.querySelectorAll('.n7-option')[next]?.scrollIntoView({ block: 'nearest' });
+        }
+
+        function side(amount) {
+            const item = data.items?.[menuState.selected];
+            const values = item?.values || [];
+            if (!values.length) return;
+            menuState.valueIndexes[menuState.selected] = (menuState.valueIndexes[menuState.selected] + amount + values.length) % values.length;
+            render();
+            post('changeIndex', [menuState.selected, menuState.valueIndexes[menuState.selected]]);
+        }
+
+        function toggleCheck() {
+            const item = data.items?.[menuState.selected];
+            if (!item || item.checked == null) return;
+            item.checked = !item.checked;
+            render();
+            post('changeChecked', [menuState.selected, item.checked]);
+        }
+
+        function confirm() {
+            const item = data.items?.[menuState.selected];
+            if (!item || item.disabled) return;
+            const scrollIndex = item.values?.length ? menuState.valueIndexes[menuState.selected] : null;
+            const checked = item.checked != null ? item.checked : null;
+            post('confirmSelected', [menuState.selected, scrollIndex, checked]);
+            if (item.close !== false) {
+                removeById('n7-menu');
+                state.menu = null;
+            }
+        }
+
+        menuState.move = move;
+        menuState.side = side;
+        menuState.confirm = confirm;
+        menuState.toggleCheck = toggleCheck;
+        render();
+    }
+
+    /* Radial */
+    function showRadial(data) {
+        removeById('n7-radial-layer');
+        if (!data) {
+            state.radial = null;
+            return;
+        }
+        const items = data.items || [];
+        const layer = document.createElement('div');
+        layer.id = 'n7-radial-layer';
+        layer.className = 'n7-layer n7-radial-layer n7-interactive';
+        const radial = document.createElement('div');
+        radial.className = `n7-radial count-${Math.min(12, items.length)}`;
+        radial.innerHTML = `<button class="n7-radial-center" type="button">${data.sub ? 'Back' : 'Close'}</button>`;
+        const radius = items.length > 8 ? 41 : 38;
+        items.forEach((item, index) => {
+            const angle = ((Math.PI * 2) / Math.max(1, items.length)) * index - Math.PI / 2;
+            const x = 50 + Math.cos(angle) * radius;
+            const y = 50 + Math.sin(angle) * radius;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'n7-radial-item';
+            button.style.left = `${x}%`;
+            button.style.top = `${y}%`;
+            button.innerHTML = `<span class="n7-radial-icon">${esc(symbolFor(item.icon, String(index + 1)))}</span><span class="n7-radial-label">${esc(item.label || `Option ${index + 1}`)}</span>`;
+            button.addEventListener('click', () => post('radialClick', index));
+            radial.appendChild(button);
+        });
+        radial.querySelector('.n7-radial-center').addEventListener('click', () => {
+            if (data.sub) post('radialBack', {});
+            else {
+                removeById('n7-radial-layer');
+                state.radial = null;
+                post('radialClose', {});
+            }
+        });
+        layer.appendChild(radial);
+        app.appendChild(layer);
+        state.radial = data;
+    }
+
+    /* Skill check */
+    function stopSkill(result, notify = true) {
+        const skill = state.skill;
+        if (!skill) return;
+        if (skill.raf) cancelAnimationFrame(skill.raf);
+        removeById('n7-skill-layer');
+        state.skill = null;
+        if (notify) post('skillCheckOver', !!result);
+    }
+
+    function startSkillCheck(data = {}) {
+        stopSkill(false, false);
+        const difficulties = Array.isArray(data.difficulty) ? data.difficulty : [data.difficulty || 'easy'];
+        const inputs = Array.isArray(data.inputs) && data.inputs.length ? data.inputs : ['w', 'a', 's', 'd'];
+        const layer = document.createElement('div');
+        layer.id = 'n7-skill-layer';
+        layer.className = 'n7-layer n7-skill-layer';
+        layer.innerHTML = `
+            <section class="n7-window n7-skill">
+                <div class="n7-kicker">Timing Challenge</div>
+                <h1 class="n7-title">Hold Your Nerve</h1>
+                <div class="n7-skill-track"><div class="n7-skill-zone"></div><div class="n7-skill-marker"></div></div>
+                <div class="n7-skill-key">E</div>
+                <div class="n7-skill-stage"></div>
+            </section>`;
+        app.appendChild(layer);
+
+        const skill = { layer, difficulties, inputs, stage: 0, raf: null, value: 0, direction: 1, last: performance.now(), expected: 'e', zoneStart: 40, zoneSize: 20, speed: 0.095 };
+        state.skill = skill;
+
+        const setup = () => {
+            if (skill.stage >= difficulties.length) return stopSkill(true);
+            const difficulty = difficulties[skill.stage];
+            const presets = {
+                easy: { areaSize: 38, speedMultiplier: 0.72 },
+                medium: { areaSize: 25, speedMultiplier: 1.0 },
+                hard: { areaSize: 15, speedMultiplier: 1.42 },
+            };
+            const config = typeof difficulty === 'object' ? difficulty : (presets[difficulty] || presets.easy);
+            skill.zoneSize = Math.max(8, Math.min(55, Number(config.areaSize) || 25));
+            skill.zoneStart = 8 + Math.random() * (84 - skill.zoneSize);
+            skill.speed = 0.09 * (Number(config.speedMultiplier) || 1);
+            skill.value = Math.random() * 100;
+            skill.direction = Math.random() > 0.5 ? 1 : -1;
+            skill.expected = String(inputs[skill.stage % inputs.length] || 'e').toLowerCase();
+            skill.layer.querySelector('.n7-skill-zone').style.left = `${skill.zoneStart}%`;
+            skill.layer.querySelector('.n7-skill-zone').style.width = `${skill.zoneSize}%`;
+            skill.layer.querySelector('.n7-skill-key').textContent = skill.expected;
+            skill.layer.querySelector('.n7-skill-stage').textContent = `Stage ${skill.stage + 1} of ${difficulties.length}`;
+            skill.last = performance.now();
+        };
+
+        const animate = (now) => {
+            if (state.skill !== skill) return;
+            const delta = Math.min(34, now - skill.last);
+            skill.last = now;
+            skill.value += delta * skill.speed * skill.direction;
+            if (skill.value >= 100) { skill.value = 100; skill.direction = -1; }
+            if (skill.value <= 0) { skill.value = 0; skill.direction = 1; }
+            skill.layer.querySelector('.n7-skill-marker').style.left = `calc(${skill.value}% - 2px)`;
+            skill.raf = requestAnimationFrame(animate);
+        };
+
+        skill.handleKey = (key) => {
+            if (String(key).toLowerCase() !== skill.expected) return stopSkill(false);
+            const success = skill.value >= skill.zoneStart && skill.value <= skill.zoneStart + skill.zoneSize;
+            if (!success) return stopSkill(false);
+            skill.stage += 1;
+            setup();
+        };
+        setup();
+        skill.raf = requestAnimationFrame(animate);
+    }
+
+    /* Clipboard */
+    function setClipboard(value) {
+        const text = String(value ?? '');
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+        } else {
+            legacyCopy(text);
+        }
+    }
+
+    function legacyCopy(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        input.remove();
+    }
+
+    /* Global keyboard */
+    window.addEventListener('keydown', (event) => {
+        if (state.skill) {
+            event.preventDefault();
+            if (event.key === 'Escape') stopSkill(false);
+            else state.skill.handleKey(event.key);
+            return;
+        }
+
+        if (state.menu) {
+            const menu = state.menu;
+            if (event.key === 'ArrowUp') { event.preventDefault(); menu.move(-1); }
+            else if (event.key === 'ArrowDown') { event.preventDefault(); menu.move(1); }
+            else if (event.key === 'ArrowLeft') { event.preventDefault(); menu.side(-1); }
+            else if (event.key === 'ArrowRight') { event.preventDefault(); menu.side(1); }
+            else if (event.key === 'Enter') { event.preventDefault(); menu.confirm(); }
+            else if ((event.key === 'Escape' || event.key === 'Backspace') && menu.data.canClose !== false) { event.preventDefault(); closeMenu(event.key); }
+            return;
+        }
+
+        if (state.modal?.type === 'alert' && event.key === 'Escape' && state.modal.data.cancel !== false) {
+            event.preventDefault();
+            closeModal(true);
+            post('closeAlert', 'cancel');
+            return;
+        }
+
+        if (state.modal?.type === 'input' && event.key === 'Escape' && state.modal.data.options?.allowCancel !== false) {
+            event.preventDefault();
+            closeModal(true);
+            post('inputData', null);
+            return;
+        }
+
+        if (state.context && (event.key === 'Escape' || event.key === 'Backspace') && state.context.canClose !== false) {
+            event.preventDefault();
+            hideContext();
+            post('closeContext', {});
+            return;
+        }
+
+        if (state.radial && event.key === 'Escape') {
+            event.preventDefault();
+            if (state.radial.sub) post('radialBack', {});
+            else {
+                showRadial(false);
+                post('radialClose', {});
+            }
+        }
+    });
+
+    const handlers = {
+        notify: showNotification,
+        textUi: showTextUi,
+        textUiHide: hideTextUi,
+        progress: startProgress,
+        circleProgress: startProgress,
+        progressCancel: () => stopProgress(true),
+        sendAlert: showAlert,
+        closeAlertDialog: () => closeModal(true),
+        openDialog: showInput,
+        closeInputDialog: () => closeModal(true),
+        showContext,
+        hideContext,
+        setMenu: showMenu,
+        closeMenu: () => { removeById('n7-menu'); state.menu = null; },
+        openRadialMenu: showRadial,
+        startSkillCheck,
+        skillCheckCancel: () => stopSkill(false),
+        setClipboard,
+        setLocale: (data) => { state.locale = data || {}; },
+        resetUi: () => {
+            app.replaceChildren();
+            state.modal = null;
+            state.context = null;
+            state.menu = null;
+            state.radial = null;
+            state.progress = null;
+            state.skill = null;
+            state.textUi = null;
+            state.visible = true;
+            app.classList.remove('ui-suppressed');
+        },
+        setVisibility: (visible) => {
+            state.visible = visible !== false;
+            app.classList.toggle('ui-suppressed', !state.visible);
+        },
+    };
+
+    window.addEventListener('message', (event) => {
+        const message = event.data || {};
+        const handler = handlers[message.action];
+        if (handler) handler(message.data);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => { document.body.classList.add('n7-ready'); post('init', {}); });
+    post('init', {});
+})();
+
+    </script>
+</body>
+</html>
