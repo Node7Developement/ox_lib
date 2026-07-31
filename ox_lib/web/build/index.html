@@ -18,30 +18,6 @@
         }
     </style>
     <style id="node7-redm-runtime">
-@font-face {
-    font-family: "N7Body";
-    src: url("./fonts/Roboto-Regular.ttf") format("truetype");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "N7Body";
-    src: url("./fonts/Roboto-SemiBold.ttf") format("truetype");
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "N7Body";
-    src: url("./fonts/Roboto-ExtraBold.ttf") format("truetype");
-    font-style: normal;
-    font-weight: 800;
-    font-display: swap;
-}
-
 :root {
     --n7-ink: #120d09;
     --n7-ink-2: #1d130d;
@@ -76,7 +52,7 @@ body {
     color: var(--n7-paper);
     background: transparent !important;
     background-color: transparent !important;
-    font-family: "N7Body", Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     -webkit-font-smoothing: antialiased;
     user-select: none;
 }
@@ -89,7 +65,6 @@ body::after {
 
 button,
 input,
-select,
 textarea {
     font: inherit;
 }
@@ -854,7 +829,6 @@ button {
 }
 
 .n7-input,
-.n7-select,
 .n7-textarea {
     width: 100%;
     min-height: 41px;
@@ -877,14 +851,12 @@ button {
 }
 
 .n7-input:focus,
-.n7-select:focus,
 .n7-textarea:focus {
     border-color: #e7c876;
     box-shadow: 0 0 0 2px rgba(205, 157, 68, .13), inset 0 3px 8px rgba(0, 0, 0, .56);
 }
 
 .n7-input:disabled,
-.n7-select:disabled,
 .n7-textarea:disabled {
     opacity: .46;
 }
@@ -894,9 +866,48 @@ button {
     resize: vertical;
 }
 
-.n7-select option {
-    color: #ead8b0;
-    background: #24170f;
+
+.n7-choice-list {
+    display: grid;
+    gap: 7px;
+    width: 100%;
+}
+
+.n7-choice-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.n7-choice-button {
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid rgba(204, 158, 74, .36);
+    border-radius: 3px 8px 3px 8px;
+    color: #dec993;
+    text-align: left;
+    cursor: pointer;
+    background:
+        linear-gradient(180deg, rgba(71, 43, 24, .68), rgba(17, 11, 7, .82)),
+        rgba(10, 7, 5, .72);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .05), 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+.n7-choice-button:hover,
+.n7-choice-button:focus {
+    border-color: #e7c876;
+    color: #f4dfaa;
+    outline: none;
+}
+
+.n7-choice-button.active {
+    border-color: #f0d58f;
+    color: #120d09;
+    background: linear-gradient(180deg, #f0d58f, #b98536);
+    box-shadow: 0 0 0 2px rgba(205, 157, 68, .15), 0 4px 12px rgba(0, 0, 0, .28);
+}
+
+.n7-choice-empty {
+    opacity: .58;
+    font-style: italic;
 }
 
 .n7-check-row {
@@ -2089,23 +2100,67 @@ button {
             input.value = row.default ?? '';
             input.rows = row.autosize ? 3 : 4;
         } else if (type === 'select' || type === 'multi-select') {
-            input = document.createElement('select');
-            input.className = 'n7-select';
-            if (type === 'multi-select') input.multiple = true;
+            const wrap = document.createElement('div');
+            wrap.id = id;
+            wrap.className = `n7-choice-list${(row.options || []).length > 4 ? '' : ' n7-choice-grid'}`;
+            wrap.dataset.inputIndex = String(index);
+            wrap.dataset.selectType = type;
+            wrap.dataset.value = type === 'multi-select' ? '[]' : '';
+            if (row.disabled) wrap.dataset.disabled = 'true';
+
+            const defaults = Array.isArray(row.default) ? row.default.map(String) : [String(row.default ?? '')];
+            const values = [];
+            const setValue = () => {
+                wrap.dataset.value = type === 'multi-select' ? JSON.stringify(values) : (values[0] || '');
+                wrap.querySelectorAll('[data-select-value]').forEach((button) => {
+                    button.classList.toggle('active', values.includes(button.dataset.selectValue));
+                });
+            };
+
             if (!row.required && type === 'select') {
-                const empty = document.createElement('option');
-                empty.value = '';
-                empty.textContent = row.placeholder || 'Select an option';
-                input.appendChild(empty);
+                const empty = document.createElement('button');
+                empty.type = 'button';
+                empty.className = 'n7-choice-button n7-choice-empty';
+                empty.dataset.selectValue = '';
+                empty.textContent = row.placeholder || 'None';
+                empty.disabled = !!row.disabled;
+                empty.addEventListener('click', () => {
+                    if (row.disabled) return;
+                    values.splice(0, values.length);
+                    setValue();
+                });
+                wrap.appendChild(empty);
             }
+
             (row.options || []).forEach((option) => {
-                const element = document.createElement('option');
-                element.value = option.value;
-                element.textContent = option.label ?? option.value;
-                const defaults = Array.isArray(row.default) ? row.default.map(String) : [String(row.default ?? '')];
-                element.selected = option.default === true || defaults.includes(String(option.value));
-                input.appendChild(element);
+                const value = String(option.value ?? option.label ?? '');
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'n7-choice-button';
+                button.dataset.selectValue = value;
+                button.textContent = option.label ?? value;
+                button.disabled = !!row.disabled;
+                if ((option.default === true || defaults.includes(value)) && !values.includes(value)) values.push(value);
+                button.addEventListener('click', () => {
+                    if (row.disabled) return;
+                    if (type === 'multi-select') {
+                        const existing = values.indexOf(value);
+                        if (existing >= 0) values.splice(existing, 1);
+                        else {
+                            const max = Number(row.maxSelectedValues || 0);
+                            if (!max || values.length < max) values.push(value);
+                        }
+                    } else {
+                        values.splice(0, values.length, value);
+                    }
+                    setValue();
+                });
+                wrap.appendChild(button);
             });
+
+            setValue();
+            field.appendChild(wrap);
+            return field;
         } else if (type === 'slider') {
             const wrap = document.createElement('div');
             wrap.className = 'n7-range-row';
@@ -2222,7 +2277,11 @@ button {
                     case 'checkbox': value = !!inputs[0]?.checked; break;
                     case 'number':
                     case 'slider': value = inputs[0]?.value === '' ? null : Number(inputs[0].value); break;
-                    case 'multi-select': value = [...(inputs[0]?.selectedOptions || [])].map((item) => item.value); break;
+                    case 'select': value = inputs[0]?.dataset.value ?? ''; break;
+                    case 'multi-select':
+                        try { value = JSON.parse(inputs[0]?.dataset.value || '[]'); }
+                        catch { value = []; }
+                        break;
                     case 'date': value = convertDate(inputs[0]?.value, row.returnString); break;
                     case 'date-range': value = [convertDate(inputs[0]?.value, row.returnString), convertDate(inputs[1]?.value, row.returnString)]; break;
                     default: value = inputs[0]?.value ?? null;
@@ -2240,7 +2299,7 @@ button {
             closeModal(true);
             post('inputData', values);
         });
-        form.querySelector('input:not([type="checkbox"]), select, textarea')?.focus();
+        form.querySelector('input:not([type="checkbox"]), textarea, .n7-choice-button')?.focus();
     }
 
     /* Context */

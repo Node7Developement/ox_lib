@@ -2,9 +2,13 @@
 
 RedM-focused ox_lib rebuild for the NODE7 Framework. The resource name and normal ox_lib APIs remain compatible with existing resources.
 
-## Fixed in 3.32.3-node7-redm.5
+## Fixed in 3.32.3-node7-redm.8
 
 - Rebuilt the context menu as a Red Dead county-services ledger with leather, brass, parchment, numbered entries, metadata, status labels and segmented progress bars.
+
+- Replaced unsupported browser dropdowns with RedM-safe button choice lists for `select` and `multi-select` input rows.
+- Preserved `lib.inputDialog` return values, so existing resources still receive strings or arrays exactly like normal ox_lib.
+- Removed bundled web font files and switched to system serif fonts to reduce package size and avoid extra NUI file loads.
 - Added a JSON-safe NUI transport. Lua callbacks such as `onSelect`, `onExit`, radial callbacks and menu callbacks stay in Lua and are stripped only from the Chromium payload.
 - Fixed `type 'function' is not supported by JSON` for context menus, radial menus and other NUI interfaces.
 - Added the optional `lib.node7` bridge plus `IsNode7CoreReady` and `GetNode7CoreObject` exports.
@@ -74,8 +78,9 @@ Permission object: `node7.oxlib.test`.
 This release keeps the complete ox_lib API and NODE7 RedM interface while reducing package overhead:
 
 - English runtime locale with automatic English fallback.
-- Only the three font weights used by the interface.
+- No bundled font files; the interface uses native/system fonts for faster RedM NUI loading.
 - SVG, CSS, and JavaScript UI assets embedded into one NUI document.
+- Dropdown/select rows render as lightweight button choice lists instead of unsupported browser dropdowns.
 - NODE7 client/server additions consolidated into one side-aware Lua runtime.
 - Event-driven node7-core bridge with no permanent polling loop.
 - Explicit NUI/font/locale manifest entries instead of broad web/locales globs.

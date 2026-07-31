@@ -2,7 +2,7 @@ $engine: 3
 $onesync: on
 
 name: ox_lib - NODE7 RedM Frontier Edition
-version: 3.32.3-node7-redm.5
+version: 3.32.3-node7-redm.8
 author: Overextended / NODE7 Development Studios
 description: Installs the NODE7 RedM ox_lib dependency before node7-core with the NODE7 ACE test permission.
 

@@ -6,10 +6,10 @@ rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aw
 
 name 'ox_lib'
 author 'Overextended / NODE7 Development Studios'
-version '3.32.3-node7-redm.7-optimized'
+version '3.32.3-node7-redm.8-native-choices'
 license 'LGPL-3.0-or-later'
 repository 'https://github.com/communityox/ox_lib'
-description 'Optimized NODE7 RedM edition: preserved UI placements, U radial, left circle progress, JSON-safe NUI, NODE7 bridge, ACE tests and reduced runtime package.'
+description 'Optimized NODE7 RedM edition with dropdown-free input choices, preserved UI placements, U radial, JSON-safe NUI and NODE7 bridge.'
 
 dependencies {
     '/server:7290',
@@ -24,9 +24,6 @@ files {
     'imports/**/client.lua',
     'imports/**/shared.lua',
     'web/build/index.html',
-    'web/build/fonts/Roboto-Regular.ttf',
-    'web/build/fonts/Roboto-SemiBold.ttf',
-    'web/build/fonts/Roboto-ExtraBold.ttf',
     'locales/en.json',
 }
 
