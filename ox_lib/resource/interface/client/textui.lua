@@ -23,6 +23,7 @@ function lib.showTextUI(text, options)
 
     if not options then options = {} end
 
+    options.position = 'right-center'
     options.text = text
     currentText = text
 

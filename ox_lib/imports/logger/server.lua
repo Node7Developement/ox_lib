@@ -92,84 +92,6 @@ local function formatTags(source, tags)
     return tags
 end
 
-if service == 'fivemanage' then
-    local key = GetConvar('fivemanage:key', '')
-    local dataset = GetConvar('fivemanage:dataset', '')
-
-    if key ~= '' then
-        local endpoint = 'https://api.fivemanage.com/api/logs/batch'
-
-        local headers = {
-            ['Content-Type'] = 'application/json',
-            ['Authorization'] = key,
-            ['User-Agent'] = 'ox_lib',
-        }
-
-        if dataset ~= "" then
-            headers['X-Fivemanage-Dataset'] = dataset
-        end
-
-        function lib.logger(source, event, message, ...)
-            if not buffer then
-                buffer = {}
-
-                SetTimeout(500, function()
-                    PerformHttpRequest(endpoint, function(status, _, _, response)
-                        if status ~= 200 then 
-                            if type(response) == 'string' then
-                                response = json.decode(response) or response
-                                badResponse(endpoint, status, response)
-                            end
-                        end
-                    end, 'POST', json.encode(buffer), headers)
-
-                    buffer = nil
-                    bufferSize = 0
-                end)
-            end
-
-            local metadata = {
-                hostname = hostname,
-                service = event,
-                source = source,
-            }
-
-            local playerTags = formatTags(source, nil)
-            if playerTags and type(playerTags) == 'string' then
-                local tempTable = { string.strsplit(',', playerTags) }
-                for _, v in pairs(tempTable) do
-                    local key, value = string.strsplit(':', v)
-                    if key and value then
-                        metadata[key] = value
-                    end
-                end
-            end
-
-            local args = { ... }
-            for _, arg in pairs(args) do
-                if type(arg) == 'table' then
-                    for k, v in pairs(arg) do
-                        metadata[k] = v
-                    end
-                elseif type(arg) == 'string' then
-                    local key, value = string.strsplit(':', arg)
-                    if key and value then
-                        metadata[key] = value
-                    end
-                end
-            end
-
-            bufferSize += 1
-            buffer[bufferSize] = {
-                level = "info",
-                message = message,
-                resource = cache.resource,
-                metadata = metadata,
-            }
-        end
-    end
-end
-
 if service == 'datadog' then
     local key = GetConvar('datadog:key', ''):gsub("[\'\"]", '')
 
@@ -238,7 +160,7 @@ if service == 'loki' then
     local endpoint = ('%s/loki/api/v1/push'):format(lokiEndpoint)
 
     -- Converts a string of comma seperated kvp string to a table of kvps
-    -- example `discord:blahblah,fivem:blahblah,license:blahblah` -> `{discord="blahblah",fivem="blahblah",license="blahblah"}`
+    -- example `discord:example,cfx:example,license:example` -> `{discord="example",cfx="example",license="example"}`
     local function convertDDTagsToKVP(tags)
         if not tags or type(tags) ~= 'string' then
             return {}

@@ -57,22 +57,21 @@ local function interruptProgress(data)
     if not data.allowSwimming and IsPedSwimming(cache.ped) then return true end
 end
 
-local isFivem = cache.game == 'fivem'
-
 local controls = {
-    INPUT_LOOK_LR = isFivem and 1 or 0xA987235F,
-    INPUT_LOOK_UD = isFivem and 2 or 0xD2047988,
-    INPUT_SPRINT = isFivem and 21 or 0x8FFC75D6,
-    INPUT_AIM = isFivem and 25 or 0xF84FA74F,
-    INPUT_MOVE_LR = isFivem and 30 or 0x4D8FB4C1,
-    INPUT_MOVE_UD = isFivem and 31 or 0xFDA83190,
-    INPUT_DUCK = isFivem and 36 or 0xDB096B85,
-    INPUT_VEH_MOVE_LEFT_ONLY = isFivem and 63 or 0x9DF54706,
-    INPUT_VEH_MOVE_RIGHT_ONLY = isFivem and 64 or 0x97A8FD98,
-    INPUT_VEH_ACCELERATE = isFivem and 71 or 0x5B9FD4E2,
-    INPUT_VEH_BRAKE = isFivem and 72 or 0x6E1F639B,
-    INPUT_VEH_EXIT = isFivem and 75 or 0xFEFAB9B4,
-    INPUT_VEH_MOUSE_CONTROL_OVERRIDE = isFivem and 106 or 0x39CCABD5
+    INPUT_LOOK_LR = 0xA987235F,
+    INPUT_LOOK_UD = 0xD2047988,
+    INPUT_SPRINT = 0x8FFC75D6,
+    INPUT_AIM = 0xF84FA74F,
+    INPUT_MOVE_LR = 0x4D8FB4C1,
+    INPUT_MOVE_UD = 0xFDA83190,
+    INPUT_DUCK = 0xDB096B85,
+    INPUT_VEH_MOVE_LEFT_ONLY = 0x9DF54706,
+    INPUT_VEH_MOVE_RIGHT_ONLY = 0x97A8FD98,
+    INPUT_VEH_ACCELERATE = 0x5B9FD4E2,
+    INPUT_VEH_BRAKE = 0x6E1F639B,
+    INPUT_VEH_EXIT = 0xFEFAB9B4,
+    INPUT_VEH_MOUSE_CONTROL_OVERRIDE = 0x39CCABD5,
+    INPUT_FRONTEND_CANCEL = 0x156F7119,
 }
 
 ---@param data ProgressProps
@@ -133,7 +132,7 @@ local function startProgress(data)
             end
         end
 
-        if not isFivem and progress.canCancel and IsControlJustReleased(0, 0x156F7119) then
+        if progress.canCancel and IsControlJustReleased(0, controls.INPUT_FRONTEND_CANCEL) then
             progress = false
         elseif interruptProgress(progress) then
             progress = false
@@ -227,9 +226,6 @@ RegisterCommand('cancelprogress', function()
     if progress?.canCancel then progress = false end
 end)
 
-if isFivem then
-    RegisterKeyMapping('cancelprogress', locale('cancel_progress'), 'keyboard', 'x')
-end
 
 local function deleteProgressProps(serverId)
     local playerProps = createdProps[serverId]

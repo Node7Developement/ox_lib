@@ -6,10 +6,10 @@ rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aw
 
 name 'ox_lib'
 author 'Overextended / NODE7 Development Studios'
-version '3.32.3-node7-redm.8-native-choices'
+version '3.32.3-node7-redm.9'
 license 'LGPL-3.0-or-later'
 repository 'https://github.com/communityox/ox_lib'
-description 'Optimized NODE7 RedM edition with dropdown-free input choices, preserved UI placements, U radial, JSON-safe NUI and NODE7 bridge.'
+description 'Strict NODE7 RedM ox_lib edition with fixed middle-right framework UI and no non-RedM runtime modules.'
 
 dependencies {
     '/server:7290',

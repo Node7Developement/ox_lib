@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OX Library — RedM Interface</title>
+    <title>NODE7 RedM Interface</title>
     <style>
         html, body, #app {
             background: transparent !important;
@@ -1775,6 +1775,301 @@ button {
 }
 
     </style>
+
+<style id="node7-fixed-middle-right">
+/* NODE7 RedM framework layout: one stable interface rail at middle-right. */
+.n7-context,
+.n7-menu,
+.n7-textui,
+.n7-progress-wrap,
+.n7-circle-wrap,
+.n7-notify-stack,
+.n7-modal,
+.n7-notification,
+.n7-radial,
+.n7-skill {
+    animation: none !important;
+}
+
+.n7-context-option,
+.n7-btn,
+.n7-choice-button,
+.n7-option,
+.n7-context-control,
+.n7-icon-btn,
+.n7-radial-item,
+.n7-radial-center {
+    transition: none !important;
+}
+
+.n7-context-option:hover,
+.n7-context-option:focus-visible {
+    transform: none !important;
+}
+
+.n7-context {
+    top: 50% !important;
+    right: 24px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(460px, calc(100vw - 36px)) !important;
+    max-height: 84vh !important;
+    transform: translateY(-50%) !important;
+}
+
+.n7-context-shell {
+    max-height: 84vh !important;
+}
+
+.n7-context-list {
+    max-height: calc(84vh - 150px) !important;
+}
+
+.n7-menu,
+.n7-menu.top-left,
+.n7-menu.top-right,
+.n7-menu.bottom-left,
+.n7-menu.bottom-right {
+    top: 50% !important;
+    right: 24px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(430px, calc(100vw - 36px)) !important;
+    transform: translateY(-50%) !important;
+}
+
+.n7-menu .n7-option-list {
+    display: grid !important;
+    max-height: calc(84vh - 145px) !important;
+    gap: 8px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+.n7-option {
+    position: relative !important;
+    display: grid !important;
+    width: 100% !important;
+    min-height: 62px !important;
+    grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 10px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(203, 157, 74, .34) !important;
+    border-radius: 2px 9px 2px 9px !important;
+    color: #e5d0a3 !important;
+    background: linear-gradient(180deg, rgba(38, 24, 15, .94), rgba(12, 8, 6, .96)) !important;
+    box-shadow: inset 0 1px rgba(255,255,255,.03), 0 2px 5px rgba(0,0,0,.2) !important;
+    cursor: pointer !important;
+    text-align: left !important;
+}
+
+.n7-option:hover,
+.n7-option:focus-visible,
+.n7-option.selected {
+    outline: none !important;
+    border-color: rgba(238, 204, 126, .86) !important;
+    color: #f3dfae !important;
+    background: linear-gradient(90deg, rgba(127, 72, 30, .58), rgba(42, 25, 15, .96) 54%, rgba(16, 10, 7, .98)) !important;
+}
+
+.n7-option.disabled,
+.n7-option:disabled {
+    cursor: default !important;
+    filter: grayscale(.55) !important;
+    opacity: .45 !important;
+}
+
+.n7-option-icon {
+    display: grid !important;
+    width: 38px !important;
+    height: 38px !important;
+    place-items: center !important;
+    border: 1px solid rgba(222, 181, 96, .5) !important;
+    border-radius: 50% !important;
+    color: #edcf87 !important;
+    background: radial-gradient(circle at 35% 25%, rgba(108, 66, 32, .98), rgba(22, 14, 9, .98) 72%) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.n7-option-title {
+    display: block !important;
+    color: #ecd8aa !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: .03em !important;
+}
+
+.n7-option-desc {
+    margin-top: 3px !important;
+    color: #a9906a !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+}
+
+.n7-option-progress {
+    position: absolute !important;
+    right: 10px !important;
+    bottom: 6px !important;
+    left: 58px !important;
+    height: 4px !important;
+    overflow: hidden !important;
+    border-radius: 2px !important;
+    background: rgba(0,0,0,.45) !important;
+}
+
+.n7-option-progress > span {
+    display: block !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, #855122, #ddb15b) !important;
+}
+
+.n7-modal-layer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 24px !important;
+}
+
+.n7-modal,
+.n7-modal.sm,
+.n7-modal.lg,
+.n7-modal.xl {
+    width: min(510px, calc(100vw - 48px)) !important;
+    max-height: 84vh !important;
+    margin: 0 !important;
+}
+
+.n7-textui,
+.n7-textui.right-center,
+.n7-textui.left-center,
+.n7-textui.top-center,
+.n7-textui.bottom-center {
+    top: 50% !important;
+    right: 24px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: auto !important;
+    max-width: min(450px, calc(100vw - 36px)) !important;
+    transform: translateY(-50%) !important;
+}
+
+.n7-progress-wrap {
+    top: 50% !important;
+    right: 24px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(460px, calc(100vw - 36px)) !important;
+    transform: translateY(-50%) !important;
+    place-items: stretch !important;
+}
+
+.n7-progress-panel {
+    width: 100% !important;
+    padding: 15px 17px 14px !important;
+}
+
+.n7-track {
+    height: 17px !important;
+}
+
+.n7-track-fill {
+    top: 3px !important;
+    bottom: 3px !important;
+    left: 3px !important;
+    max-width: calc(100% - 6px) !important;
+    background: linear-gradient(90deg, #75431d, #d2a34c 72%, #ecd181) !important;
+}
+
+.n7-horse,
+.n7-circle-wrap {
+    display: none !important;
+}
+
+.n7-notify-stack,
+.n7-notify-stack.top,
+.n7-notify-stack.top-right,
+.n7-notify-stack.top-left,
+.n7-notify-stack.bottom,
+.n7-notify-stack.bottom-right,
+.n7-notify-stack.bottom-left,
+.n7-notify-stack.center-right,
+.n7-notify-stack.center-left {
+    top: 50% !important;
+    right: 24px !important;
+    bottom: auto !important;
+    left: auto !important;
+    align-items: flex-end !important;
+    flex-direction: column !important;
+    transform: translateY(-50%) !important;
+}
+
+.n7-notification {
+    min-height: 68px !important;
+}
+
+.n7-field {
+    position: relative;
+    padding-right: 30px;
+}
+
+.n7-field.valid::after {
+    position: absolute;
+    top: 30px;
+    right: 5px;
+    display: grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    border: 1px solid rgba(126, 174, 120, .72);
+    border-radius: 50%;
+    color: #dce8c3;
+    background: rgba(43, 84, 48, .78);
+    content: "✓";
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.n7-input,
+.n7-textarea {
+    color: #f3e4bd !important;
+    caret-color: #f0ce7a !important;
+    background: rgba(12, 8, 6, .82) !important;
+}
+
+.n7-input::placeholder,
+.n7-textarea::placeholder {
+    color: #8f7958 !important;
+    opacity: 1 !important;
+}
+
+.n7-choice-button {
+    min-height: 37px !important;
+}
+
+@media (max-width: 720px) {
+    .n7-context,
+    .n7-menu,
+    .n7-modal,
+    .n7-progress-wrap,
+    .n7-textui,
+    .n7-notify-stack {
+        right: 14px !important;
+        left: 14px !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    .n7-modal-layer {
+        padding: 14px !important;
+    }
+}
+</style>
+
 </head>
 <body style="background: transparent !important; background-color: transparent !important;">
     <div id="app" aria-live="polite"></div>
@@ -1899,7 +2194,7 @@ button {
     }
 
     function showNotification(data = {}) {
-        const stack = ensureNotifyStack(data.position || 'top-right');
+        const stack = ensureNotifyStack('center-right');
         const id = data.id ? `n7-toast-${String(data.id).replace(/[^a-zA-Z0-9_-]/g, '')}` : `n7-toast-${Date.now()}-${Math.random()}`;
         removeById(id);
 
@@ -1933,7 +2228,7 @@ button {
     function showTextUi(data = {}) {
         removeById('n7-textui');
         const box = document.createElement('div');
-        const position = ['right-center', 'left-center', 'top-center', 'bottom-center'].includes(data.position) ? data.position : 'right-center';
+        const position = 'right-center';
         box.id = 'n7-textui';
         box.className = `n7-textui ${position}`;
         applyStyle(box, data.style);
@@ -1968,51 +2263,39 @@ button {
         const started = performance.now();
         const wrapper = document.createElement('div');
         wrapper.id = 'n7-progress';
-        wrapper.className = 'n7-circle-wrap left-side';
+        wrapper.className = 'n7-progress-wrap';
         wrapper.innerHTML = `
-            <div class="n7-circle-frame">
-                <svg class="n7-circle-svg" viewBox="0 0 120 120" aria-hidden="true">
-                    <circle class="n7-circle-outer" cx="60" cy="60" r="57"></circle>
-                    <circle class="n7-circle-bg" cx="60" cy="60" r="49"></circle>
-                    <circle class="n7-circle-fg" cx="60" cy="60" r="49"></circle>
-                </svg>
-                <div class="n7-circle-copy">
-                    <div class="n7-circle-percent">0%</div>
-                    <div class="n7-circle-label">${esc(data.label || 'Working')}</div>
+            <section class="n7-window n7-progress-panel">
+                <div class="n7-progress-head">
+                    <div>
+                        <div class="n7-kicker">Current Action</div>
+                        <div class="n7-progress-label">${esc(data.label || 'Working')}</div>
+                    </div>
+                    <div class="n7-progress-percent">0%</div>
                 </div>
-            </div>
-            ${data.canCancel ? '<div class="n7-circle-hint">Backspace to cancel</div>' : ''}`;
+                <div class="n7-track" aria-label="Progress">
+                    <div class="n7-track-fill" style="--value:0%"></div>
+                </div>
+                ${data.canCancel ? '<div class="n7-progress-hint">Backspace to cancel</div>' : ''}
+            </section>`;
         app.appendChild(wrapper);
 
-        const ring = wrapper.querySelector('.n7-circle-fg');
-        const percent = wrapper.querySelector('.n7-circle-percent');
-        const circumference = 2 * Math.PI * 49;
-        ring.style.strokeDasharray = String(circumference);
-        ring.style.strokeDashoffset = String(circumference);
-
-        const progressState = {
-            wrapper,
-            ring,
-            percent,
-            duration,
-            started,
-            raf: null,
-            finishTimer: null,
-        };
+        const fill = wrapper.querySelector('.n7-track-fill');
+        const percent = wrapper.querySelector('.n7-progress-percent');
+        const progressState = { wrapper, fill, percent, duration, started, raf: null, finishTimer: null };
         state.progress = progressState;
 
         const update = (now) => {
             if (state.progress !== progressState) return;
-
             const value = Math.min(100, ((now - started) / duration) * 100);
-            progressState.ring.style.strokeDashoffset = String(circumference * (1 - value / 100));
+            progressState.fill.style.setProperty('--value', `${value}%`);
             progressState.percent.textContent = `${Math.floor(value)}%`;
 
             if (value >= 100) {
                 post('progressComplete', {});
                 progressState.finishTimer = setTimeout(() => {
                     if (state.progress === progressState) stopProgress(true);
-                }, 100);
+                }, 80);
                 return;
             }
 
@@ -2260,6 +2543,33 @@ button {
         actions.innerHTML = `${options.allowCancel === false ? '' : '<button type="button" class="n7-btn" data-input-cancel>Cancel</button>'}<button type="submit" class="n7-btn primary">Submit</button>`;
         form.appendChild(actions);
         panel.appendChild(form);
+
+        const updateFieldFeedback = (field, row, index) => {
+            const controls = [...field.querySelectorAll(`[data-input-index="${index}"]`)];
+            let value;
+            if (row.type === 'checkbox') value = !!controls[0]?.checked;
+            else if (row.type === 'select') value = controls[0]?.dataset.value || '';
+            else if (row.type === 'multi-select') {
+                try { value = JSON.parse(controls[0]?.dataset.value || '[]'); }
+                catch { value = []; }
+            } else if (row.type === 'date-range') value = controls.map((control) => control.value);
+            else value = controls[0]?.value ?? '';
+
+            const hasValue = Array.isArray(value)
+                ? value.length > 0 && value.every((entry) => entry !== '' && entry != null)
+                : row.type === 'checkbox' ? value === true : String(value ?? '').trim() !== '';
+
+            field.classList.toggle('valid', hasValue);
+        };
+
+        (data.rows || []).forEach((row, index) => {
+            const field = form.querySelector(`.n7-field[data-index="${index}"]`);
+            if (!field) return;
+            field.addEventListener('input', () => updateFieldFeedback(field, row, index));
+            field.addEventListener('change', () => updateFieldFeedback(field, row, index));
+            field.addEventListener('click', () => updateFieldFeedback(field, row, index));
+            updateFieldFeedback(field, row, index);
+        });
 
         form.querySelector('[data-input-cancel]')?.addEventListener('click', () => {
             closeModal(true);

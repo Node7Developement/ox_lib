@@ -277,9 +277,13 @@ local function debugPoly(self)
 end
 
 local function debugSphere(self)
-    DrawMarker(28, self.coords.x, self.coords.y, self.coords.z, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, self.radius, self.radius, self.radius, self.debugColour.r,
-        ---@diagnostic disable-next-line: param-type-mismatch
-        self.debugColour.g, self.debugColour.b, self.debugColour.a, false, false, 0, false, false, false, false)
+    local x, y, z = self.coords.x, self.coords.y, self.coords.z
+    local radius = self.radius
+    local colour = self.debugColour
+
+    DrawLine(x - radius, y, z, x + radius, y, z, colour.r, colour.g, colour.b, colour.a)
+    DrawLine(x, y - radius, z, x, y + radius, z, colour.r, colour.g, colour.b, colour.a)
+    DrawLine(x, y, z - radius, x, y, z + radius, colour.r, colour.g, colour.b, colour.a)
 end
 
 local function contains(self, coords, updateDistance)

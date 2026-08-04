@@ -1,18 +1,8 @@
-# NODE7 recipe installation
+# NODE7 ox_lib recipe
 
-Use the included startup order without duplicating ACE rules elsewhere:
+Install this folder as `ox_lib`, start it before `node7-core`, and do not add non-RedM compatibility resources to this build.
 
 ```cfg
-ensure node7-console-brand
-exec @ox_lib/permissions.cfg
 ensure ox_lib
 ensure node7-core
 ```
-
-The resource must remain named `ox_lib`. `node7-core` starts after it because NODE7 framework resources consume the standard ox_lib API.
-
-The recipe package contains:
-
-- `recipe/ox_lib.yaml`
-- `recipe/start-order.cfg`
-- `recipe/permissions.cfg`

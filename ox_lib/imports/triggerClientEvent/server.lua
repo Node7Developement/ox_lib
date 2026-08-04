@@ -7,7 +7,7 @@
 ]]
 
 ---Triggers an event for the given playerIds, sending additional parameters as arguments.\
----Implements functionality from [this pending pull request](https://github.com/citizenfx/fivem/pull/1210) and may be deprecated.
+---Implements functionality from [this pending pull request](CitizenFX event transport) and may be deprecated.
 ---
 ---Provides non-neglibible performance gains due to msgpacking all arguments _once_, instead of per-target.
 ---@param eventName string

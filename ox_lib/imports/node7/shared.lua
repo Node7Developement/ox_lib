@@ -43,8 +43,5 @@ function bridge.getCoreObject()
     return nil
 end
 
-function bridge.getAceObject()
-    return 'node7.oxlib.test'
-end
 
 return bridge
