@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/30719733/README.md)
 [README.md](https://github.com/user-attachments/files/30582529/README.md)
 [README.md](https://github.com/user-attachments/files/30501875/README.md)
 # ox_lib — NODE7 RedM Frontier Edition
@@ -9,7 +10,46 @@ RedM-focused ox_lib rebuild for the NODE7 Framework. The resource name and norma
 - Rebuilt the context menu as a Red Dead county-services ledger with leather, brass, parchment, numbered entries, metadata, status labels and segmented progress bars.
 - Added a JSON-safe NUI transport. Lua callbacks such as `onSelect`, `onExit`, radial callbacks and menu callbacks stay in Lua and are stripped only from the Chromium payload.# ox_lib — NODE7 RedM Frontier Edition
 
-RedM-focused ox_lib rebuild for the NODE7 Framework. The resource name and normal ox_lib APIs remain compatible with existing resources.
+RedM-focused ox_lib rebuild for # ox_lib — NODE7 RedM Framework Edition
+
+Strict RedM build of ox_lib for the NODE7 framework. The resource remains named `ox_lib` and preserves normal ox_lib interface APIs.
+
+## Interface
+
+The context menu, standard menu, text UI, progress bar, input dialog, alert dialog, and notifications use one stable charselect-inspired leather/parchment style at the middle-right of the screen. Decorative entrance animations and the animated progress horse were removed.
+
+Input `select` and `multi-select` rows use button choices rather than browser dropdown menus. Typed text uses bright readable colors, a visible caret, validation feedback, and completion check marks.
+
+## RedM-only runtime
+
+- Manifest targets `rdr3` only.
+- RedM control hashes are used directly.
+- Non-RedM runtime modules and development-only tools are removed.
+- NODE7 core detection is event-driven and optional, allowing ox_lib to start before `node7-core`.
+- NUI payloads are JSON-safe while Lua callbacks remain in Lua.
+- Production package contains no test commands or test ACE permissions.
+
+## Startup order
+
+```cfg
+ensure ox_lib
+ensure node7-core
+```
+
+## NODE7 bridge
+
+```lua
+local ready = lib.node7.isReady()
+local core = lib.node7.getCoreObject()
+```
+
+```lua
+local ready = exports.ox_lib:IsNode7CoreReady()
+local core = exports.ox_lib:GetNode7CoreObject()
+```
+
+Replace the previous `ox_lib` folder completely.
+the NODE7 Framework. The resource name and normal ox_lib APIs remain compatible with existing resources.
 
 ## Fixed in 3.32.3-node7-redm.8
 
